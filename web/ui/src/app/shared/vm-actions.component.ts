@@ -43,6 +43,31 @@ import { ActionsService, DialogService, Vm } from '../core';
         </button>
       </div>
 
+      <div class="group">
+        <clr-dropdown>
+          <button type="button" class="btn action" clrDropdownTrigger>
+            <cds-icon shape="power" size="16"></cds-icon>
+            <ng-container i18n="@@ui_848e96567d6b">Power</ng-container>
+            <cds-icon class="caret" shape="angle" direction="down" size="12"></cds-icon>
+          </button>
+          <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left">
+            <button clrDropdownItem [clrDisabled]="!on()" (click)="actions.vmPower(vm(), 'reset')">
+              <cds-icon shape="refresh" size="14"></cds-icon>
+              <ng-container i18n="@@ui_daee7606b339">Reset</ng-container>
+            </button>
+            <div class="dropdown-divider" role="separator"></div>
+            <button clrDropdownItem [clrDisabled]="!on()" (click)="actions.vmPower(vm(), 'shutdown_guest')">
+              <cds-icon shape="power" size="14"></cds-icon>
+              <ng-container i18n="@@ui_70d27d4f12a1">Shut Down Guest OS</ng-container>
+            </button>
+            <button clrDropdownItem [clrDisabled]="!on()" (click)="actions.vmPower(vm(), 'reboot_guest')">
+              <cds-icon shape="replay-one" size="14"></cds-icon>
+              <ng-container i18n="@@ui_03dca5e11c35">Restart Guest OS</ng-container>
+            </button>
+          </clr-dropdown-menu>
+        </clr-dropdown>
+      </div>
+
       @if (vm().template) {
         <div class="group">
           <button type="button" class="btn action" (click)="dialogs.cloneVm.set({ vm: vm(), template: false })">
@@ -59,50 +84,16 @@ import { ActionsService, DialogService, Vm } from '../core';
       <div class="group">
         <button type="button" class="btn action" [disabled]="!on()" (click)="actions.openConsole(vm())">
           <cds-icon shape="display" size="16"></cds-icon>
-          <ng-container i18n="@@ui_f4063d1b2a07">Open console</ng-container>
+          <ng-container i18n="@@vm_toolbar_console">Console</ng-container>
         </button>
-        <button type="button" class="btn action" [disabled]="!on()" (click)="actions.openConsoleTab(vm().host_id, vm().id)">
+        <button type="button" class="btn action new-tab" i18n-title="@@ui_87734809f6e8" title="Open console in a new tab"
+          i18n-aria-label="@@ui_87734809f6e8" aria-label="Open console in a new tab"
+          [disabled]="!on()" (click)="actions.openConsoleTab(vm().host_id, vm().id)">
           <cds-icon shape="pop-out" size="16"></cds-icon>
-          <ng-container i18n="@@ui_87734809f6e8">Open console in a new tab</ng-container>
         </button>
       </div>
 
       <div class="group">
-        <clr-dropdown>
-          <button type="button" class="btn action" clrDropdownTrigger>
-            <cds-icon shape="power" size="16"></cds-icon>
-            <ng-container i18n="@@ui_848e96567d6b">Power</ng-container>
-            <cds-icon class="caret" shape="angle" direction="down" size="12"></cds-icon>
-          </button>
-          <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left">
-            <button clrDropdownItem [clrDisabled]="on() || !!vm().template" (click)="actions.vmPower(vm(), 'on')">
-              <cds-icon shape="play" solid status="success" size="14"></cds-icon>
-              <ng-container i18n="@@ui_feff8bf79265">Power On</ng-container>
-            </button>
-            <button clrDropdownItem [clrDisabled]="!on()" (click)="actions.vmPower(vm(), 'suspend')">
-              <cds-icon shape="pause" solid status="warning" size="14"></cds-icon>
-              <ng-container i18n="@@ui_4948e134182f">Suspend</ng-container>
-            </button>
-            <button clrDropdownItem [clrDisabled]="!on()" (click)="actions.vmPower(vm(), 'off')">
-              <cds-icon shape="stop" solid status="danger" size="14"></cds-icon>
-              <ng-container i18n="@@ui_2c8d5531091c">Power Off</ng-container>
-            </button>
-            <button clrDropdownItem [clrDisabled]="!on()" (click)="actions.vmPower(vm(), 'reset')">
-              <cds-icon shape="refresh" size="14"></cds-icon>
-              <ng-container i18n="@@ui_daee7606b339">Reset</ng-container>
-            </button>
-            <div class="dropdown-divider" role="separator"></div>
-            <button clrDropdownItem [clrDisabled]="!on()" (click)="actions.vmPower(vm(), 'shutdown_guest')">
-              <cds-icon shape="power" size="14"></cds-icon>
-              <ng-container i18n="@@ui_70d27d4f12a1">Shut Down Guest OS</ng-container>
-            </button>
-            <button clrDropdownItem [clrDisabled]="!on()" (click)="actions.vmPower(vm(), 'reboot_guest')">
-              <cds-icon shape="replay-one" size="14"></cds-icon>
-              <ng-container i18n="@@ui_03dca5e11c35">Restart Guest OS</ng-container>
-            </button>
-          </clr-dropdown-menu>
-        </clr-dropdown>
-
         <clr-dropdown>
           <button type="button" class="btn action" clrDropdownTrigger>
             <cds-icon shape="camera" size="16"></cds-icon>
@@ -128,6 +119,23 @@ import { ActionsService, DialogService, Vm } from '../core';
         @if (!vm().template) {
           <clr-dropdown>
             <button type="button" class="btn action" clrDropdownTrigger>
+              <cds-icon shape="backup" size="16"></cds-icon>
+              <ng-container i18n="@@ui_838557924a5c">Backup</ng-container>
+              <cds-icon class="caret" shape="angle" direction="down" size="12"></cds-icon>
+            </button>
+            <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left">
+              <button clrDropdownItem (click)="dialogs.protectVm.set({ vm: vm(), schedule: false })">
+                <cds-icon shape="backup" size="14"></cds-icon>
+                <ng-container i18n="@@ui_52d4096e72a5">Back Up Now...</ng-container>
+              </button>
+              <button clrDropdownItem (click)="dialogs.protectVm.set({ vm: vm(), schedule: true })">
+                <cds-icon shape="calendar" size="14"></cds-icon>
+                <ng-container i18n="@@ui_69a4ac744489">Schedule Backup or Snapshot...</ng-container>
+              </button>
+            </clr-dropdown-menu>
+          </clr-dropdown>
+          <clr-dropdown>
+            <button type="button" class="btn action" clrDropdownTrigger>
               <cds-icon shape="clone" size="16"></cds-icon>
               <ng-container i18n="@@ui_5779f32fab00">Clone</ng-container>
               <cds-icon class="caret" shape="angle" direction="down" size="12"></cds-icon>
@@ -147,38 +155,21 @@ import { ActionsService, DialogService, Vm } from '../core';
               </button>
             </clr-dropdown-menu>
           </clr-dropdown>
-          <clr-dropdown>
-            <button type="button" class="btn action" clrDropdownTrigger>
-              <cds-icon shape="backup" size="16"></cds-icon>
-              <ng-container i18n="@@ui_838557924a5c">Backup</ng-container>
-              <cds-icon class="caret" shape="angle" direction="down" size="12"></cds-icon>
-            </button>
-            <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left">
-              <button clrDropdownItem (click)="dialogs.protectVm.set({ vm: vm(), schedule: false })">
-                <cds-icon shape="backup" size="14"></cds-icon>
-                <ng-container i18n="@@ui_52d4096e72a5">Back Up Now...</ng-container>
-              </button>
-              <button clrDropdownItem (click)="dialogs.protectVm.set({ vm: vm(), schedule: true })">
-                <cds-icon shape="calendar" size="14"></cds-icon>
-                <ng-container i18n="@@ui_69a4ac744489">Schedule Backup or Snapshot...</ng-container>
-              </button>
-            </clr-dropdown-menu>
-          </clr-dropdown>
         }
       </div>
 
       <div class="group">
         <button type="button" class="btn action" (click)="dialogs.migrateVm.set(vm())">
           <cds-icon shape="export" size="16"></cds-icon>
-          <ng-container i18n="@@ui_1c1ed011b575">Migrate...</ng-container>
+          <ng-container i18n="@@vm_toolbar_host">Migrate host</ng-container>
         </button>
         <button type="button" class="btn action" (click)="dialogs.relocateVm.set(vm())">
           <cds-icon shape="storage" size="16"></cds-icon>
-          <ng-container i18n="@@ui_22fd52db7aa7">Relocate...</ng-container>
+          <ng-container i18n="@@vm_toolbar_storage">Migrate storage</ng-container>
         </button>
         <button type="button" class="btn action" (click)="dialogs.editVm.set(vm())">
           <cds-icon shape="cog" size="16"></cds-icon>
-          <ng-container i18n="@@ui_c7ba98d09c83">Edit Settings...</ng-container>
+          <ng-container i18n="@@vm_toolbar_settings">Settings</ng-container>
         </button>
       </div>
 
@@ -200,23 +191,26 @@ import { ActionsService, DialogService, Vm } from '../core';
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.35rem 0.45rem;
+      gap: 4px 6px;
       min-width: 0;
       max-width: 100%;
-      padding: 0.3rem 0.4rem;
+      padding: 5px 8px;
       background: #f4f7f8;
       border: 1px solid #e1e7ea;
       border-radius: 6px;
     }
-    .group {
+    .group,
+    clr-dropdown {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 0.15rem;
-      min-height: 2rem;
+    }
+    .group {
+      flex-wrap: wrap;
+      gap: 2px;
+      min-height: 32px;
     }
     .group + .group {
-      padding-left: 0.45rem;
+      padding-left: 6px;
       border-left: 1px solid #d5dee3;
     }
     @media (max-width: 760px) {
@@ -229,24 +223,24 @@ import { ActionsService, DialogService, Vm } from '../core';
       }
     }
     .power-group {
-      gap: 0.2rem;
-      padding: 0.1rem;
+      gap: 4px;
+      padding: 2px;
       background: #fff;
       border: 1px solid #d5dee3;
       border-radius: 5px;
     }
-    .quick,
-    .action {
+    .btn.quick,
+    .btn.action {
       margin: 0;
-      height: 2rem;
-      min-height: 2rem;
+      height: 32px;
+      min-height: 32px;
       white-space: nowrap;
       text-transform: none;
       letter-spacing: normal;
     }
-    .quick {
-      width: 2rem;
-      min-width: 2rem;
+    .btn.quick {
+      width: 32px;
+      min-width: 32px;
       padding: 0;
       border: 0;
       border-radius: 4px;
@@ -255,40 +249,54 @@ import { ActionsService, DialogService, Vm } from '../core';
     .quick:hover:not(:disabled) {
       background: #eef3f5;
     }
-    .action {
+    .btn.action {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0 0.55rem;
+      gap: 5px;
+      padding: 0 7px;
       border: 0;
       border-radius: 4px;
       background: transparent;
-      color: #1b4f72;
-      font-size: 0.8125rem;
+      min-width: 0;
+      color: #25485d;
+      font-size: 13px;
       font-weight: 500;
       line-height: 1;
     }
     .action:hover:not(:disabled) {
       background: #e7eef2;
     }
-    .action:disabled {
+    .btn.action:disabled {
       color: #9aa7af;
     }
-    .action.danger {
+    .btn.action.danger {
       color: #b42318;
     }
-    .action.danger:hover:not(:disabled) {
+    .btn.action.danger:hover:not(:disabled) {
       background: #fdecea;
     }
-    .caret {
-      margin-left: 0.05rem;
+    .btn.new-tab {
+      width: 30px;
+      padding: 0;
+      justify-content: center;
+      border-left: 1px solid #d5dee3;
+    }
+    .danger-group {
+      margin-inline-start: auto;
+    }
+    .action cds-icon {
+      margin: 0;
+      color: inherit;
+    }
+    .action .caret {
+      opacity: 0.75;
     }
     .dropdown-item,
     [clrDropdownItem] {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8125rem;
+      gap: 8px;
+      font-size: 13px;
     }
   `,
 })

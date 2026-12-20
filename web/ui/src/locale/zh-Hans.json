@@ -1,6 +1,10 @@
 {
   "locale": "zh-Hans",
   "translations": {
+    "vm_toolbar_settings": "设置",
+    "vm_toolbar_storage": "迁移存储",
+    "vm_toolbar_host": "迁移主机",
+    "vm_toolbar_console": "控制台",
     "ui_5b64426fe195": "确认关闭电源",
     "ui_85a39ab345d6": "是",
     "ui_36f5f91a5e91": "从磁盘删除",

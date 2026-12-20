@@ -17,20 +17,20 @@ const SSH_KEY = 'TSM-SSH';
       </clr-alert>
     }
     <div class="fc-toolbar">
-      <button class="btn btn-sm btn-outline" [disabled]="!selected() || selected()!.running" (click)="act('start')">Start</button>
-      <button class="btn btn-sm btn-outline" [disabled]="!selected() || !selected()!.running || isSsh()" (click)="act('stop')">Stop</button>
-      <button class="btn btn-sm btn-outline" [disabled]="!selected() || !selected()!.running" (click)="act('restart')">Restart</button>
+      <button class="btn btn-sm btn-outline" [disabled]="!selected() || selected()!.running" (click)="act('start')"><ng-container i18n="@@ui_e4bb9f1ece9a">Start</ng-container></button>
+      <button class="btn btn-sm btn-outline" [disabled]="!selected() || !selected()!.running || isSsh()" (click)="act('stop')"><ng-container i18n="@@ui_cae7d57bc067">Stop</ng-container></button>
+      <button class="btn btn-sm btn-outline" [disabled]="!selected() || !selected()!.running" (click)="act('restart')"><ng-container i18n="@@ui_6b983a81e5e8">Restart</ng-container></button>
       <button class="btn btn-sm btn-outline" [disabled]="!selected() || (isSsh() && selected()!.policy === 'on')" (click)="togglePolicy()">
         {{ selected()?.policy === 'on' ? 'Do Not Start with Host' : 'Start and Stop with Host' }}
       </button>
-      <button class="btn btn-sm btn-link" title="Refresh" (click)="load()"><cds-icon shape="refresh"></cds-icon></button>
+      <button class="btn btn-sm btn-link" i18n-title="@@ui_0e9161011702" title="Refresh" (click)="load()"><cds-icon shape="refresh"></cds-icon></button>
     </div>
     <table class="table table-compact">
       <thead>
         <tr>
-          <th class="left">Name</th>
-          <th class="left">Daemon</th>
-          <th class="left">Startup Policy</th>
+          <th class="left"><ng-container i18n="@@ui_dcd1d5223f73">Name</ng-container></th>
+          <th class="left"><ng-container i18n="@@ui_aa7fc9082282">Daemon</ng-container></th>
+          <th class="left"><ng-container i18n="@@ui_38ef3baf62b1">Startup Policy</ng-container></th>
         </tr>
       </thead>
       <tbody>

@@ -10,20 +10,20 @@ import { ActionsService, ApiService, BytesPipe, DialogService, FileInfo, Invento
   imports: [ClarityModule, BytesPipe, DatePipe],
   template: `
     <div class="fc-toolbar">
-      <button class="btn btn-sm btn-outline" (click)="picker.click()">Upload Files</button>
+      <button class="btn btn-sm btn-outline" (click)="picker.click()"><ng-container i18n="@@ui_990578cf23b5">Upload Files</ng-container></button>
       <input #picker type="file" hidden (change)="upload(picker)" />
-      <button class="btn btn-sm btn-outline" (click)="dialogs.isoDownload.set({ hostId: hostId(), datastore: datastore() })">Download ISO...</button>
+      <button class="btn btn-sm btn-outline" (click)="dialogs.isoDownload.set({ hostId: hostId(), datastore: datastore() })"><ng-container i18n="@@ui_52b81dceccac">Download ISO...</ng-container></button>
       <button
         class="btn btn-sm btn-outline"
         [disabled]="!isVmx(selected())"
         title="Add the virtual machine of the selected .vmx file to the inventory"
         (click)="registerVm()"
       >
-        Register VM
+        <ng-container i18n="@@ui_5d2d42597c30">Register VM</ng-container>
       </button>
-      <button class="btn btn-sm btn-outline" [disabled]="!selected() || selected()?.is_dir" (click)="download()">Download</button>
-      <button class="btn btn-sm btn-outline" [disabled]="!selected()" (click)="remove()">Delete</button>
-      <button class="btn btn-sm btn-link" title="Refresh" (click)="load()"><cds-icon shape="refresh"></cds-icon></button>
+      <button class="btn btn-sm btn-outline" [disabled]="!selected() || selected()?.is_dir" (click)="download()"><ng-container i18n="@@ui_d6eafe823591">Download</ng-container></button>
+      <button class="btn btn-sm btn-outline" [disabled]="!selected()" (click)="remove()"><ng-container i18n="@@ui_e2d0a54968ea">Delete</ng-container></button>
+      <button class="btn btn-sm btn-link" i18n-title="@@ui_0e9161011702" title="Refresh" (click)="load()"><cds-icon shape="refresh"></cds-icon></button>
     </div>
 
     <div class="crumbs">
@@ -43,17 +43,17 @@ import { ActionsService, ApiService, BytesPipe, DialogService, FileInfo, Invento
     <table class="table table-compact">
       <thead>
         <tr>
-          <th class="left">Name</th>
-          <th class="left">Size</th>
-          <th class="left">Modified</th>
-          <th class="left">Type</th>
-          <th class="left">Path</th>
+          <th class="left"><ng-container i18n="@@ui_dcd1d5223f73">Name</ng-container></th>
+          <th class="left"><ng-container i18n="@@ui_1af851907331">Size</ng-container></th>
+          <th class="left"><ng-container i18n="@@ui_e8ce5dcaf408">Modified</ng-container></th>
+          <th class="left"><ng-container i18n="@@ui_baaddf70fb5d">Type</ng-container></th>
+          <th class="left"><ng-container i18n="@@ui_62fa5a5b0d3c">Path</ng-container></th>
         </tr>
       </thead>
       <tbody>
         @if (loading()) {
           <tr>
-            <td colspan="5"><clr-spinner clrInline></clr-spinner> Loading...</td>
+            <td colspan="5"><clr-spinner clrInline></clr-spinner> <ng-container i18n="@@ui_47d2a515ef2f">Loading...</ng-container></td>
           </tr>
         } @else {
           @for (f of files(); track f.name) {
@@ -73,7 +73,7 @@ import { ActionsService, ApiService, BytesPipe, DialogService, FileInfo, Invento
             </tr>
           } @empty {
             <tr>
-              <td colspan="5" class="fc-muted">This folder is empty</td>
+              <td colspan="5" class="fc-muted"><ng-container i18n="@@ui_3043f9fa4d31">This folder is empty</ng-container></td>
             </tr>
           }
         }
@@ -205,9 +205,9 @@ export class DatastoreFilesComponent {
     const f = this.selected();
     if (!f) return;
     const ok = await this.dialogs.confirm({
-      title: 'Confirm Delete',
+      title: $localize`:@@ui_a7f54311a3e6:Confirm Delete`,
       message: `Delete "${f.name}" from datastore ${this.datastore()}? This action is irreversible.`,
-      okLabel: 'Delete',
+      okLabel: $localize`:@@ui_e2d0a54968ea:Delete`,
       danger: true,
     });
     if (!ok) return;

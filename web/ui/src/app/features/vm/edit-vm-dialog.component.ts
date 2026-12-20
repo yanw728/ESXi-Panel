@@ -81,7 +81,7 @@ const POWER_OFF_POLL_MS = 3000;
   imports: [ClarityModule, FormsModule, MbPipe, BytesPipe],
   template: `
     <clr-modal [clrModalOpen]="true" (clrModalOpenChange)="close()" [clrModalStaticBackdrop]="true" clrModalSize="lg">
-      <h3 class="modal-title">Edit Settings <span class="fc-muted">| {{ vm().name }}</span></h3>
+      <h3 class="modal-title"><ng-container i18n="@@ui_cddc5824575b">Edit Settings</ng-container> <span class="fc-muted">| {{ vm().name }}</span></h3>
       <div class="modal-body">
         @if (error()) {
           <clr-alert clrAlertType="danger" [clrAlertClosable]="false">
@@ -93,21 +93,21 @@ const POWER_OFF_POLL_MS = 3000;
         } @else {
           <clr-tabs>
             <clr-tab>
-              <button clrTabLink type="button">Virtual Hardware</button>
+              <button clrTabLink type="button"><ng-container i18n="@@ui_54c64c60f256">Virtual Hardware</ng-container></button>
               <clr-tab-content *clrIfActive="true">
                 <div class="add-device">
                   <clr-dropdown>
                     <button type="button" class="btn btn-link btn-sm" clrDropdownTrigger>
-                      Add New Device <cds-icon shape="angle" direction="down" size="12"></cds-icon>
+                      <ng-container i18n="@@ui_41231f409b2d">Add New Device</ng-container> <cds-icon shape="angle" direction="down" size="12"></cds-icon>
                     </button>
                     <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
-                      <h4 class="dropdown-header">Disks and drives</h4>
-                      <button type="button" clrDropdownItem (click)="addDisk()">Hard Disk</button>
-                      <button type="button" clrDropdownItem (click)="addCdrom()">CD/DVD Drive</button>
-                      <h4 class="dropdown-header">Controllers</h4>
-                      <button type="button" clrDropdownItem [clrDisabled]="usb !== ''" (click)="usb = 'usb3'">USB Controller</button>
-                      <h4 class="dropdown-header">Network</h4>
-                      <button type="button" clrDropdownItem [clrDisabled]="networks().length === 0" (click)="addNic()">Network Adapter</button>
+                      <h4 class="dropdown-header"><ng-container i18n="@@ui_a47b227beb35">Disks and drives</ng-container></h4>
+                      <button type="button" clrDropdownItem (click)="addDisk()"><ng-container i18n="@@ui_355be4503e44">Hard Disk</ng-container></button>
+                      <button type="button" clrDropdownItem (click)="addCdrom()"><ng-container i18n="@@ui_ca4d05c25728">CD/DVD Drive</ng-container></button>
+                      <h4 class="dropdown-header"><ng-container i18n="@@ui_baebf11e8395">Controllers</ng-container></h4>
+                      <button type="button" clrDropdownItem [clrDisabled]="usb !== ''" (click)="usb = 'usb3'"><ng-container i18n="@@ui_1ba24519c66c">USB Controller</ng-container></button>
+                      <h4 class="dropdown-header"><ng-container i18n="@@ui_1744b96470b5">Network</ng-container></h4>
+                      <button type="button" clrDropdownItem [clrDisabled]="networks().length === 0" (click)="addNic()"><ng-container i18n="@@ui_1fc5231607a9">Network Adapter</ng-container></button>
                     </clr-dropdown-menu>
                   </clr-dropdown>
                 </div>
@@ -119,36 +119,36 @@ const POWER_OFF_POLL_MS = 3000;
                       <input class="clr-input num" type="number" name="cpu" min="1" max="128" [(ngModel)]="cpu" />
                     </clr-stack-content>
                     <clr-stack-block>
-                      <clr-stack-label>Cores per Socket</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_891c0ce04e99">Cores per Socket</ng-container></clr-stack-label>
                       <clr-stack-content>
                         <input class="clr-input num" type="number" name="coresPerSocket" min="1" [max]="cpu" [(ngModel)]="coresPerSocket" />
                         <span class="fc-muted">Sockets: {{ sockets() }}</span>
                       </clr-stack-content>
                     </clr-stack-block>
                     <clr-stack-block>
-                      <clr-stack-label>CPU Hot Plug</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_674b69edd284">CPU Hot Plug</ng-container></clr-stack-label>
                       <clr-stack-content>
-                        <label><input type="checkbox" name="cpuHotAdd" [(ngModel)]="cpuHotAdd" /> Enable CPU Hot Add</label>
+                        <label><input type="checkbox" name="cpuHotAdd" [(ngModel)]="cpuHotAdd" /> <ng-container i18n="@@ui_f2ee97bddb00">Enable CPU Hot Add</ng-container></label>
                       </clr-stack-content>
                     </clr-stack-block>
                     <clr-stack-block>
-                      <clr-stack-label>Hardware virtualization</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_921a0940a887">Hardware virtualization</ng-container></clr-stack-label>
                       <clr-stack-content>
-                        <label><input type="checkbox" name="nestedHv" [(ngModel)]="nestedHv" /> Expose hardware assisted virtualization to the guest OS</label>
+                        <label><input type="checkbox" name="nestedHv" [(ngModel)]="nestedHv" /> <ng-container i18n="@@ui_f575a57a64d8">Expose hardware assisted virtualization to the guest OS</ng-container></label>
                       </clr-stack-content>
                     </clr-stack-block>
                   </clr-stack-block>
 
                   <clr-stack-block [clrSbExpandable]="true" [clrSbExpanded]="true">
-                    <clr-stack-label>Memory</clr-stack-label>
+                    <clr-stack-label><ng-container i18n="@@ui_c3963aedaac6">Memory</ng-container></clr-stack-label>
                     <clr-stack-content>
                       <input class="clr-input num" type="number" name="memoryMb" min="64" step="64" [(ngModel)]="memoryMb" /> MB
                       <span class="fc-muted">({{ memoryMb | mb }})</span>
                     </clr-stack-content>
                     <clr-stack-block>
-                      <clr-stack-label>Memory Hot Plug</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_2829cae28a34">Memory Hot Plug</ng-container></clr-stack-label>
                       <clr-stack-content>
-                        <label><input type="checkbox" name="memoryHotAdd" [(ngModel)]="memoryHotAdd" /> Enable</label>
+                        <label><input type="checkbox" name="memoryHotAdd" [(ngModel)]="memoryHotAdd" /> <ng-container i18n="@@ui_5342e09f2729">Enable</ng-container></label>
                       </clr-stack-content>
                     </clr-stack-block>
                   </clr-stack-block>
@@ -158,9 +158,9 @@ const POWER_OFF_POLL_MS = 3000;
                       <clr-stack-label>{{ d.label }}</clr-stack-label>
                       <clr-stack-content>
                         @if (d.removed) {
-                          <span class="removed">Device will be removed</span>
-                          <label class="inline"><input type="checkbox" name="deleteDiskFiles" [(ngModel)]="deleteDiskFiles" /> Delete files from datastore</label>
-                          <button type="button" class="btn btn-link btn-sm row-btn" (click)="d.removed = false">Restore</button>
+                          <span class="removed"><ng-container i18n="@@ui_07159567a93d">Device will be removed</ng-container></span>
+                          <label class="inline"><input type="checkbox" name="deleteDiskFiles" [(ngModel)]="deleteDiskFiles" /> <ng-container i18n="@@ui_2c8bc29b02fd">Delete files from datastore</ng-container></label>
+                          <button type="button" class="btn btn-link btn-sm row-btn" (click)="d.removed = false"><ng-container i18n="@@ui_a76e13b98392">Restore</ng-container></button>
                         } @else {
                           <input class="clr-input num" type="number" [name]="'disk' + d.key" [min]="d.currentGb" max="65536" [(ngModel)]="d.sizeGb" /> GB
                           <button type="button" class="btn btn-link btn-icon btn-sm row-btn" title="Remove device" aria-label="Remove device" (click)="d.removed = true">
@@ -169,15 +169,15 @@ const POWER_OFF_POLL_MS = 3000;
                         }
                       </clr-stack-content>
                       <clr-stack-block>
-                        <clr-stack-label>Disk Provisioning</clr-stack-label>
+                        <clr-stack-label><ng-container i18n="@@ui_abd7364f73ea">Disk Provisioning</ng-container></clr-stack-label>
                         <clr-stack-content>{{ d.thin ? 'Thin Provision' : 'Thick Provision' }}</clr-stack-content>
                       </clr-stack-block>
                       <clr-stack-block>
-                        <clr-stack-label>Disk Mode</clr-stack-label>
+                        <clr-stack-label><ng-container i18n="@@ui_7f863f0c0b18">Disk Mode</ng-container></clr-stack-label>
                         <clr-stack-content>{{ d.mode || 'persistent' }}</clr-stack-content>
                       </clr-stack-block>
                       <clr-stack-block>
-                        <clr-stack-label>Disk File</clr-stack-label>
+                        <clr-stack-label><ng-container i18n="@@ui_dd7ed8b1cf71">Disk File</ng-container></clr-stack-label>
                         <clr-stack-content>{{ d.path }}</clr-stack-content>
                       </clr-stack-block>
                     </clr-stack-block>
@@ -185,7 +185,7 @@ const POWER_OFF_POLL_MS = 3000;
 
                   @for (d of newDisks; track d.id) {
                     <clr-stack-block [clrSbExpandable]="true" [clrSbExpanded]="true">
-                      <clr-stack-label>New Hard disk *</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_9c47eaea2dc8">New Hard disk *</ng-container></clr-stack-label>
                       <clr-stack-content>
                         <input class="clr-input num" type="number" [name]="'newDisk' + d.id" min="1" max="65536" [(ngModel)]="d.sizeGb" /> GB
                         <button type="button" class="btn btn-link btn-icon btn-sm row-btn" title="Remove device" aria-label="Remove device" (click)="dropNewDisk(d)">
@@ -193,11 +193,11 @@ const POWER_OFF_POLL_MS = 3000;
                         </button>
                       </clr-stack-content>
                       <clr-stack-block>
-                        <clr-stack-label>Location</clr-stack-label>
+                        <clr-stack-label><ng-container i18n="@@ui_15b61974b270">Location</ng-container></clr-stack-label>
                         <clr-stack-content>
                           <div class="clr-select-wrapper">
                             <select class="clr-select" [name]="'newDiskDs' + d.id" [(ngModel)]="d.datastore">
-                              <option value="">Store with the virtual machine</option>
+                              <option value=""><ng-container i18n="@@ui_490a9f5d67f5">Store with the virtual machine</ng-container></option>
                               @for (ds of datastores(); track ds.name) {
                                 <option [value]="ds.name">{{ ds.name }} ({{ ds.free_bytes | bytes }} free)</option>
                               }
@@ -206,12 +206,12 @@ const POWER_OFF_POLL_MS = 3000;
                         </clr-stack-content>
                       </clr-stack-block>
                       <clr-stack-block>
-                        <clr-stack-label>Disk Provisioning</clr-stack-label>
+                        <clr-stack-label><ng-container i18n="@@ui_abd7364f73ea">Disk Provisioning</ng-container></clr-stack-label>
                         <clr-stack-content>
                           <div class="clr-select-wrapper">
                             <select class="clr-select" [name]="'newDiskThin' + d.id" [(ngModel)]="d.thin">
-                              <option [ngValue]="true">Thin Provision</option>
-                              <option [ngValue]="false">Thick Provision</option>
+                              <option [ngValue]="true"><ng-container i18n="@@ui_45c90743ab72">Thin Provision</ng-container></option>
+                              <option [ngValue]="false"><ng-container i18n="@@ui_1cbbaf96d08d">Thick Provision</ng-container></option>
                             </select>
                           </div>
                         </clr-stack-content>
@@ -224,8 +224,8 @@ const POWER_OFF_POLL_MS = 3000;
                       <clr-stack-label>{{ n.label }}</clr-stack-label>
                       <clr-stack-content>
                         @if (n.removed) {
-                          <span class="removed">Device will be removed</span>
-                          <button type="button" class="btn btn-link btn-sm row-btn" (click)="n.removed = false">Restore</button>
+                          <span class="removed"><ng-container i18n="@@ui_07159567a93d">Device will be removed</ng-container></span>
+                          <button type="button" class="btn btn-link btn-sm row-btn" (click)="n.removed = false"><ng-container i18n="@@ui_a76e13b98392">Restore</ng-container></button>
                         } @else {
                           <div class="clr-select-wrapper">
                             <select class="clr-select" [name]="'nicNet' + n.key" [(ngModel)]="n.network">
@@ -234,18 +234,18 @@ const POWER_OFF_POLL_MS = 3000;
                               }
                             </select>
                           </div>
-                          <label class="inline"><input type="checkbox" [name]="'nicConn' + n.key" [(ngModel)]="n.startConnected" /> Connect At Power On</label>
+                          <label class="inline"><input type="checkbox" [name]="'nicConn' + n.key" [(ngModel)]="n.startConnected" /> <ng-container i18n="@@ui_9f55469cd531">Connect At Power On</ng-container></label>
                           <button type="button" class="btn btn-link btn-icon btn-sm row-btn" title="Remove device" aria-label="Remove device" (click)="n.removed = true">
                             <cds-icon shape="times-circle"></cds-icon>
                           </button>
                         }
                       </clr-stack-content>
                       <clr-stack-block>
-                        <clr-stack-label>Adapter Type</clr-stack-label>
+                        <clr-stack-label><ng-container i18n="@@ui_105bdda4cf87">Adapter Type</ng-container></clr-stack-label>
                         <clr-stack-content>{{ n.adapterType }}</clr-stack-content>
                       </clr-stack-block>
                       <clr-stack-block>
-                        <clr-stack-label>MAC Address</clr-stack-label>
+                        <clr-stack-label><ng-container i18n="@@ui_23e83318fc54">MAC Address</ng-container></clr-stack-label>
                         <clr-stack-content>{{ n.mac }}</clr-stack-content>
                       </clr-stack-block>
                     </clr-stack-block>
@@ -253,7 +253,7 @@ const POWER_OFF_POLL_MS = 3000;
 
                   @for (n of newNics; track n.id) {
                     <clr-stack-block [clrSbExpandable]="true" [clrSbExpanded]="true">
-                      <clr-stack-label>New Network *</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_214f1142ad22">New Network *</ng-container></clr-stack-label>
                       <clr-stack-content>
                         <div class="clr-select-wrapper">
                           <select class="clr-select" [name]="'newNicNet' + n.id" [(ngModel)]="n.network">
@@ -267,7 +267,7 @@ const POWER_OFF_POLL_MS = 3000;
                         </button>
                       </clr-stack-content>
                       <clr-stack-block>
-                        <clr-stack-label>Adapter Type</clr-stack-label>
+                        <clr-stack-label><ng-container i18n="@@ui_105bdda4cf87">Adapter Type</ng-container></clr-stack-label>
                         <clr-stack-content>
                           <div class="clr-select-wrapper">
                             <select class="clr-select" [name]="'newNicType' + n.id" [(ngModel)]="n.adapterType">
@@ -286,12 +286,12 @@ const POWER_OFF_POLL_MS = 3000;
                       <clr-stack-label>{{ c.label }}</clr-stack-label>
                       <clr-stack-content>
                         @if (c.removed) {
-                          <span class="removed">Device will be removed</span>
-                          <button type="button" class="btn btn-link btn-sm row-btn" (click)="c.removed = false">Restore</button>
+                          <span class="removed"><ng-container i18n="@@ui_07159567a93d">Device will be removed</ng-container></span>
+                          <button type="button" class="btn btn-link btn-sm row-btn" (click)="c.removed = false"><ng-container i18n="@@ui_a76e13b98392">Restore</ng-container></button>
                         } @else {
                           <div class="clr-select-wrapper">
                             <select class="clr-select iso" [name]="'cd' + c.key" [(ngModel)]="c.iso">
-                              <option value="">Client Device (no media)</option>
+                              <option value=""><ng-container i18n="@@ui_09f8591f47f0">Client Device (no media)</ng-container></option>
                               @for (i of isoChoices(c.currentIso); track i) {
                                 <option [value]="i">{{ i }}</option>
                               }
@@ -307,11 +307,11 @@ const POWER_OFF_POLL_MS = 3000;
 
                   @for (c of newCdroms; track c.id) {
                     <clr-stack-block>
-                      <clr-stack-label>New CD/DVD Drive *</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_4a4b6430f998">New CD/DVD Drive *</ng-container></clr-stack-label>
                       <clr-stack-content>
                         <div class="clr-select-wrapper">
                           <select class="clr-select iso" [name]="'newCd' + c.id" [(ngModel)]="c.iso">
-                            <option value="">Client Device (no media)</option>
+                            <option value=""><ng-container i18n="@@ui_09f8591f47f0">Client Device (no media)</ng-container></option>
                             @for (i of isos(); track i) {
                               <option [value]="i">{{ i }}</option>
                             }
@@ -329,8 +329,8 @@ const POWER_OFF_POLL_MS = 3000;
                       <clr-stack-label>{{ currentUsb === '' ? 'New USB Controller *' : 'USB controller' }}</clr-stack-label>
                       <clr-stack-content>
                         @if (usb === '') {
-                          <span class="removed">Device will be removed</span>
-                          <button type="button" class="btn btn-link btn-sm row-btn" (click)="usb = currentUsb">Restore</button>
+                          <span class="removed"><ng-container i18n="@@ui_07159567a93d">Device will be removed</ng-container></span>
+                          <button type="button" class="btn btn-link btn-sm row-btn" (click)="usb = currentUsb"><ng-container i18n="@@ui_a76e13b98392">Restore</ng-container></button>
                         } @else {
                           <div class="clr-select-wrapper">
                             <select class="clr-select" name="usb" [(ngModel)]="usb">
@@ -351,20 +351,20 @@ const POWER_OFF_POLL_MS = 3000;
             </clr-tab>
 
             <clr-tab>
-              <button clrTabLink type="button">VM Options</button>
+              <button clrTabLink type="button"><ng-container i18n="@@ui_4d62d8a7ca08">VM Options</ng-container></button>
               <clr-tab-content *clrIfActive>
                 <clr-stack-view>
                   <clr-stack-block [clrSbExpandable]="true" [clrSbExpanded]="true">
-                    <clr-stack-label>General Options</clr-stack-label>
+                    <clr-stack-label><ng-container i18n="@@ui_e6fcb2489642">General Options</ng-container></clr-stack-label>
                     <clr-stack-content>VM Name: {{ name }}</clr-stack-content>
                     <clr-stack-block>
-                      <clr-stack-label>VM Name</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_4a01ae13ff30">VM Name</ng-container></clr-stack-label>
                       <clr-stack-content>
                         <input class="clr-input wide" type="text" name="name" maxlength="80" [(ngModel)]="name" />
                       </clr-stack-content>
                     </clr-stack-block>
                     <clr-stack-block>
-                      <clr-stack-label>Guest OS Version</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_2002342ecad0">Guest OS Version</ng-container></clr-stack-label>
                       <clr-stack-content>
                         <div class="clr-select-wrapper">
                           <select class="clr-select" name="guestId" [(ngModel)]="guestId">
@@ -376,11 +376,11 @@ const POWER_OFF_POLL_MS = 3000;
                       </clr-stack-content>
                     </clr-stack-block>
                     <clr-stack-block>
-                      <clr-stack-label>VM Config File</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_2ad113831bf3">VM Config File</ng-container></clr-stack-label>
                       <clr-stack-content>{{ current()!.vmx_path }}</clr-stack-content>
                     </clr-stack-block>
                     <clr-stack-block>
-                      <clr-stack-label>Compatibility</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_b37ddf1f6e0f">Compatibility</ng-container></clr-stack-label>
                       <clr-stack-content>{{ current()!.hardware_version }}</clr-stack-content>
                     </clr-stack-block>
                     <clr-stack-block>
@@ -390,10 +390,10 @@ const POWER_OFF_POLL_MS = 3000;
                   </clr-stack-block>
 
                   <clr-stack-block [clrSbExpandable]="true" [clrSbExpanded]="true">
-                    <clr-stack-label>Boot Options</clr-stack-label>
+                    <clr-stack-label><ng-container i18n="@@ui_ea6b8d87faab">Boot Options</ng-container></clr-stack-label>
                     <clr-stack-content>{{ firmware === 'efi' ? 'EFI' : 'BIOS' }}</clr-stack-content>
                     <clr-stack-block>
-                      <clr-stack-label>Firmware</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_c2a314c3b32b">Firmware</ng-container></clr-stack-label>
                       <clr-stack-content>
                         <div class="clr-select-wrapper">
                           <select class="clr-select" name="firmware" [(ngModel)]="firmware">
@@ -407,21 +407,21 @@ const POWER_OFF_POLL_MS = 3000;
                       </clr-stack-content>
                     </clr-stack-block>
                     <clr-stack-block>
-                      <clr-stack-label>Boot Delay</clr-stack-label>
+                      <clr-stack-label><ng-container i18n="@@ui_807805054926">Boot Delay</ng-container></clr-stack-label>
                       <clr-stack-content>
-                        <input class="clr-input num" type="number" name="bootDelayMs" min="0" max="10000" step="500" [(ngModel)]="bootDelayMs" /> milliseconds
+                        <input class="clr-input num" type="number" name="bootDelayMs" min="0" max="10000" step="500" [(ngModel)]="bootDelayMs" /> <ng-container i18n="@@ui_c7fa2402c740">milliseconds</ng-container>
                       </clr-stack-content>
                     </clr-stack-block>
                     <clr-stack-block>
                       <clr-stack-label>Force {{ firmware === 'efi' ? 'EFI' : 'BIOS' }} setup</clr-stack-label>
                       <clr-stack-content>
-                        <label><input type="checkbox" name="enterBios" [(ngModel)]="enterBios" /> During the next boot, force entry into the setup screen</label>
+                        <label><input type="checkbox" name="enterBios" [(ngModel)]="enterBios" /> <ng-container i18n="@@ui_3382745a3cad">During the next boot, force entry into the setup screen</ng-container></label>
                       </clr-stack-content>
                     </clr-stack-block>
                   </clr-stack-block>
 
                   <clr-stack-block>
-                    <clr-stack-label>Notes</clr-stack-label>
+                    <clr-stack-label><ng-container i18n="@@ui_8a7525b1492f">Notes</ng-container></clr-stack-label>
                     <clr-stack-content>
                       <textarea class="clr-textarea wide" name="notes" rows="4" [(ngModel)]="notes"></textarea>
                     </clr-stack-content>
@@ -433,8 +433,8 @@ const POWER_OFF_POLL_MS = 3000;
         }
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" (click)="close()">Cancel</button>
-        <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!current() || !name.trim()" (click)="save()">OK</button>
+        <button type="button" class="btn btn-outline" (click)="close()"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+        <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!current() || !name.trim()" (click)="save()"><ng-container i18n="@@ui_565339bc4d33">OK</ng-container></button>
       </div>
     </clr-modal>
   `,
@@ -666,9 +666,9 @@ export class EditVmDialogComponent implements OnInit {
       if (
         poweredOffByUs &&
         (await this.dialogs.confirm({
-          title: 'Power On',
+          title: $localize`:@@ui_feff8bf79265:Power On`,
           message: `${vm.name} was powered off to apply the changes. Power it on now?`,
-          okLabel: 'Power On',
+          okLabel: $localize`:@@ui_feff8bf79265:Power On`,
         }))
       ) {
         await this.actions.vmPower(vm, 'on');
@@ -744,7 +744,7 @@ export class EditVmDialogComponent implements OnInit {
 
   private confirmPowerOff(vm: Vm, reason: string): Promise<boolean> {
     return this.dialogs.confirm({
-      title: 'Virtual machine is powered on',
+      title: $localize`:@@ui_1a2e21d528a7:Virtual machine is powered on`,
       message: `${reason}. Shut down ${vm.name} (guest shutdown, hard power off as fallback), apply the changes and continue?`,
       okLabel: 'Shut Down and Apply',
       danger: true,
@@ -752,7 +752,7 @@ export class EditVmDialogComponent implements OnInit {
   }
 
   private async powerOffAndWait(vm: Vm): Promise<void> {
-    await this.tasks.run('Power Off virtual machine', vm.name, async () => {
+    await this.tasks.run($localize`:@@ui_6d9d9d39a099:Power Off virtual machine`, vm.name, async () => {
       try {
         await this.api.powerVm(vm.host_id, vm.id, 'shutdown_guest');
         await this.waitPoweredOff(vm, 120);

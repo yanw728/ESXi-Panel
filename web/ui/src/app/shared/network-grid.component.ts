@@ -17,13 +17,13 @@ interface NetworkRow {
   imports: [ClarityModule, RouterLink, ObjectIconComponent],
   template: `
     <clr-datagrid class="datagrid-compact">
-      <clr-dg-column [clrDgField]="'name'" [clrDgSortOrder]="1">Name</clr-dg-column>
-      <clr-dg-column [clrDgField]="'type'">Type</clr-dg-column>
+      <clr-dg-column [clrDgField]="'name'" [clrDgSortOrder]="1"><ng-container i18n="@@ui_dcd1d5223f73">Name</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgField]="'type'"><ng-container i18n="@@ui_baaddf70fb5d">Type</ng-container></clr-dg-column>
       @if (showHost()) {
-        <clr-dg-column [clrDgField]="'host'">Host</clr-dg-column>
+        <clr-dg-column [clrDgField]="'host'"><ng-container i18n="@@ui_4a823118b9ba">Host</ng-container></clr-dg-column>
       }
 
-      <clr-dg-placeholder>No networks found</clr-dg-placeholder>
+      <clr-dg-placeholder><ng-container i18n="@@ui_679de4a6058d">No networks found</ng-container></clr-dg-placeholder>
 
       <clr-dg-row *clrDgItems="let row of rows(); trackBy: trackRow" [clrDgItem]="row">
         <clr-dg-cell>

@@ -10,10 +10,10 @@ import { AuthService } from '../../core';
     @if (error()) {
       <div class="fc-empty">
         <p>{{ error() }}</p>
-        <a routerLink="/login">Back to login</a>
+        <a routerLink="/login"><ng-container i18n="@@ui_3e3806ff1730">Back to login</ng-container></a>
       </div>
     } @else {
-      <div class="fc-empty"><p>Signing in…</p></div>
+      <div class="fc-empty"><p><ng-container i18n="@@ui_8b9d3de8ae00">Signing in…</ng-container></p></div>
     }
   `,
   styles: [`

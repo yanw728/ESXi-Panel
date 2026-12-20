@@ -12,7 +12,7 @@ const MIN_LENGTH = 8;
   imports: [ClarityModule, FormsModule],
   template: `
     <clr-modal [clrModalOpen]="true" (clrModalOpenChange)="close()" [clrModalStaticBackdrop]="true" clrModalSize="md">
-      <h3 class="modal-title">Change Password <span class="fc-muted">| {{ auth.username() }}</span></h3>
+      <h3 class="modal-title"><ng-container i18n="@@ui_a949f4623074">Change Password</ng-container> <span class="fc-muted">| {{ auth.username() }}</span></h3>
       <div class="modal-body">
         @if (error()) {
           <clr-alert clrAlertType="danger" [clrAlertClosable]="false">
@@ -21,27 +21,27 @@ const MIN_LENGTH = 8;
         }
         <form clrForm clrLayout="horizontal" (ngSubmit)="save()">
           <clr-password-container>
-            <label>Current password</label>
+            <label><ng-container i18n="@@ui_72ed2bd767ce">Current password</ng-container></label>
             <input clrPassword name="current" [(ngModel)]="current" autocomplete="current-password" />
           </clr-password-container>
           <clr-password-container>
-            <label>New password</label>
+            <label><ng-container i18n="@@ui_3dd9df4441fb">New password</ng-container></label>
             <input clrPassword name="next" [(ngModel)]="next" autocomplete="new-password" />
             <clr-control-helper>At least {{ minLength }} characters</clr-control-helper>
           </clr-password-container>
           <clr-password-container>
-            <label>Confirm new password</label>
+            <label><ng-container i18n="@@ui_bf000421aeb3">Confirm new password</ng-container></label>
             <input clrPassword name="confirm" [(ngModel)]="confirm" autocomplete="new-password" />
             @if (confirm && confirm !== next) {
-              <clr-control-helper>The two passwords do not match</clr-control-helper>
+              <clr-control-helper><ng-container i18n="@@ui_c4b718f308d0">The two passwords do not match</ng-container></clr-control-helper>
             }
           </clr-password-container>
         </form>
-        <p class="fc-muted">Your other sessions are signed out; this one stays open.</p>
+        <p class="fc-muted"><ng-container i18n="@@ui_bd6437869de7">Your other sessions are signed out; this one stays open.</ng-container></p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" (click)="close()">Cancel</button>
-        <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!valid()" (click)="save()">OK</button>
+        <button type="button" class="btn btn-outline" (click)="close()"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+        <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!valid()" (click)="save()"><ng-container i18n="@@ui_565339bc4d33">OK</ng-container></button>
       </div>
     </clr-modal>
   `,

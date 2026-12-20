@@ -16,11 +16,11 @@ import { ActionsService, ApiService, DialogService, HostNetwork, InventoryServic
       </clr-alert>
     }
     <div class="fc-toolbar">
-      <button class="btn btn-sm btn-outline" (click)="openSwitchForm()"><cds-icon shape="plus"></cds-icon> Add Virtual Switch...</button>
+      <button class="btn btn-sm btn-outline" (click)="openSwitchForm()"><cds-icon shape="plus"></cds-icon> <ng-container i18n="@@ui_f07c6eb261cc">Add Virtual Switch...</ng-container></button>
       <button class="btn btn-sm btn-outline" [disabled]="!net()?.vswitches?.length" (click)="openGroupForm(net()?.vswitches?.[0]?.name ?? '')">
-        <cds-icon shape="plus"></cds-icon> Add Port Group...
+        <cds-icon shape="plus"></cds-icon> <ng-container i18n="@@ui_a45b155ae735">Add Port Group...</ng-container>
       </button>
-      <button class="btn btn-sm btn-link" title="Refresh" (click)="load()"><cds-icon shape="refresh"></cds-icon></button>
+      <button class="btn btn-sm btn-link" i18n-title="@@ui_0e9161011702" title="Refresh" (click)="load()"><cds-icon shape="refresh"></cds-icon></button>
     </div>
 
     @if (net(); as n) {
@@ -30,18 +30,18 @@ import { ActionsService, ApiService, DialogService, HostNetwork, InventoryServic
             <cds-icon shape="network-switch" size="16"></cds-icon> Standard Switch: {{ sw.name }}
             <span class="fc-muted meta">MTU {{ sw.mtu }} · Uplinks: {{ uplinkText(sw, n) }}</span>
             <span class="actions">
-              <button class="btn btn-sm btn-link" (click)="openGroupForm(sw.name)">Add Port Group...</button>
-              <button class="btn btn-sm btn-link" [disabled]="sw.port_groups.length > 0" [title]="sw.port_groups.length > 0 ? 'Remove its port groups first' : ''" (click)="removeSwitch(sw)">Remove</button>
+              <button class="btn btn-sm btn-link" (click)="openGroupForm(sw.name)"><ng-container i18n="@@ui_a45b155ae735">Add Port Group...</ng-container></button>
+              <button class="btn btn-sm btn-link" [disabled]="sw.port_groups.length > 0" [title]="sw.port_groups.length > 0 ? 'Remove its port groups first' : ''" (click)="removeSwitch(sw)"><ng-container i18n="@@ui_c3812fc4acb8">Remove</ng-container></button>
             </span>
           </div>
           <div class="card-block">
             <table class="table table-compact">
               <thead>
                 <tr>
-                  <th class="left">Port Group</th>
+                  <th class="left"><ng-container i18n="@@ui_9f5ac1632b56">Port Group</ng-container></th>
                   <th class="left">VLAN ID</th>
-                  <th class="left">Virtual Machines</th>
-                  <th class="left">Used by</th>
+                  <th class="left"><ng-container i18n="@@ui_80f20a91e5bd">Virtual Machines</ng-container></th>
+                  <th class="left"><ng-container i18n="@@ui_681bf81aba87">Used by</ng-container></th>
                   <th></th>
                 </tr>
               </thead>
@@ -59,13 +59,13 @@ import { ActionsService, ApiService, DialogService, HostNetwork, InventoryServic
                     <td class="left">{{ pg.vms }}</td>
                     <td class="left">{{ pg.management ? 'VMkernel (host management)' : 'Virtual machines' }}</td>
                     <td class="right">
-                      <button class="btn btn-sm btn-link" [disabled]="pg.management" (click)="editVlan(pg)">Edit VLAN...</button>
-                      <button class="btn btn-sm btn-link" [disabled]="pg.management || pg.vms > 0" (click)="removeGroup(pg)">Remove</button>
+                      <button class="btn btn-sm btn-link" [disabled]="pg.management" (click)="editVlan(pg)"><ng-container i18n="@@ui_1d5284b7d98c">Edit VLAN...</ng-container></button>
+                      <button class="btn btn-sm btn-link" [disabled]="pg.management || pg.vms > 0" (click)="removeGroup(pg)"><ng-container i18n="@@ui_c3812fc4acb8">Remove</ng-container></button>
                     </td>
                   </tr>
                 } @empty {
                   <tr>
-                    <td colspan="5" class="fc-muted">No port groups</td>
+                    <td colspan="5" class="fc-muted"><ng-container i18n="@@ui_57d03076981a">No port groups</ng-container></td>
                   </tr>
                 }
               </tbody>
@@ -75,16 +75,16 @@ import { ActionsService, ApiService, DialogService, HostNetwork, InventoryServic
       }
 
       <div class="card">
-        <div class="card-header">Physical adapters</div>
+        <div class="card-header"><ng-container i18n="@@ui_2903a4e210cc">Physical adapters</ng-container></div>
         <div class="card-block">
           <table class="table table-compact">
             <thead>
               <tr>
-                <th class="left">Device</th>
-                <th class="left">Actual Speed</th>
-                <th class="left">MAC Address</th>
-                <th class="left">Driver</th>
-                <th class="left">Switch</th>
+                <th class="left"><ng-container i18n="@@ui_6ba0bdeccb42">Device</ng-container></th>
+                <th class="left"><ng-container i18n="@@ui_e552456cddfb">Actual Speed</ng-container></th>
+                <th class="left"><ng-container i18n="@@ui_23e83318fc54">MAC Address</ng-container></th>
+                <th class="left"><ng-container i18n="@@ui_9fe4c68ec20d">Driver</ng-container></th>
+                <th class="left"><ng-container i18n="@@ui_39921a740bf2">Switch</ng-container></th>
               </tr>
             </thead>
             <tbody>
@@ -107,11 +107,11 @@ import { ActionsService, ApiService, DialogService, HostNetwork, InventoryServic
 
     @if (groupForm(); as f) {
       <clr-modal [clrModalOpen]="true" (clrModalOpenChange)="groupForm.set(null)" clrModalSize="md">
-        <h3 class="modal-title">Add Port Group</h3>
+        <h3 class="modal-title"><ng-container i18n="@@ui_74e3743d2fc8">Add Port Group</ng-container></h3>
         <div class="modal-body">
           <form clrForm clrLayout="horizontal" (ngSubmit)="addGroup()">
             <clr-select-container>
-              <label>Virtual switch</label>
+              <label><ng-container i18n="@@ui_8c5a38edb835">Virtual switch</ng-container></label>
               <select clrSelect name="pgSwitch" [(ngModel)]="f.vswitch">
                 @for (sw of net()?.vswitches ?? []; track sw.name) {
                   <option [value]="sw.name">{{ sw.name }}</option>
@@ -119,7 +119,7 @@ import { ActionsService, ApiService, DialogService, HostNetwork, InventoryServic
               </select>
             </clr-select-container>
             <clr-input-container>
-              <label>Network label</label>
+              <label><ng-container i18n="@@ui_9dcd39c2e2bf">Network label</ng-container></label>
               <input clrInput name="pgName" [(ngModel)]="f.name" maxlength="64" />
             </clr-input-container>
             <clr-input-container>
@@ -130,36 +130,36 @@ import { ActionsService, ApiService, DialogService, HostNetwork, InventoryServic
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" (click)="groupForm.set(null)">Cancel</button>
-          <button type="button" class="btn btn-primary" [disabled]="!validName(f.name) || !validVlan(f.vlan)" (click)="addGroup()">OK</button>
+          <button type="button" class="btn btn-outline" (click)="groupForm.set(null)"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+          <button type="button" class="btn btn-primary" [disabled]="!validName(f.name) || !validVlan(f.vlan)" (click)="addGroup()"><ng-container i18n="@@ui_565339bc4d33">OK</ng-container></button>
         </div>
       </clr-modal>
     }
 
     @if (switchForm(); as f) {
       <clr-modal [clrModalOpen]="true" (clrModalOpenChange)="switchForm.set(null)" clrModalSize="md">
-        <h3 class="modal-title">Add Virtual Switch</h3>
+        <h3 class="modal-title"><ng-container i18n="@@ui_383cd0eda36f">Add Virtual Switch</ng-container></h3>
         <div class="modal-body">
           <form clrForm clrLayout="horizontal" (ngSubmit)="addSwitch()">
             <clr-input-container>
-              <label>Name</label>
+              <label><ng-container i18n="@@ui_dcd1d5223f73">Name</ng-container></label>
               <input clrInput name="swName" [(ngModel)]="f.name" maxlength="32" placeholder="vSwitch1" />
             </clr-input-container>
             <clr-select-container>
-              <label>Uplink</label>
+              <label><ng-container i18n="@@ui_e9413f86c25a">Uplink</ng-container></label>
               <select clrSelect name="swUplink" [(ngModel)]="f.uplink">
-                <option value="">None (internal only)</option>
+                <option value=""><ng-container i18n="@@ui_410e6cc4f6cd">None (internal only)</ng-container></option>
                 @for (nic of freeNics(); track nic) {
                   <option [value]="nic">{{ nic }}</option>
                 }
               </select>
-              <clr-control-helper>Only adapters not used by another switch are offered</clr-control-helper>
+              <clr-control-helper><ng-container i18n="@@ui_23efaa3ed7e6">Only adapters not used by another switch are offered</ng-container></clr-control-helper>
             </clr-select-container>
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" (click)="switchForm.set(null)">Cancel</button>
-          <button type="button" class="btn btn-primary" [disabled]="!validName(f.name)" (click)="addSwitch()">OK</button>
+          <button type="button" class="btn btn-outline" (click)="switchForm.set(null)"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+          <button type="button" class="btn btn-primary" [disabled]="!validName(f.name)" (click)="addSwitch()"><ng-container i18n="@@ui_565339bc4d33">OK</ng-container></button>
         </div>
       </clr-modal>
     }
@@ -293,7 +293,7 @@ export class HostNetworkComponent {
       message: 'VLAN ID of the port group: 0 = none, 4095 = all (trunk).',
       promptLabel: 'VLAN ID',
       promptDefault: String(pg.vlan),
-      okLabel: 'OK',
+      okLabel: $localize`:@@ui_565339bc4d33:OK`,
     });
     if (value === null) return;
     const vlan = Number(value);
@@ -305,12 +305,12 @@ export class HostNetworkComponent {
   }
 
   protected async removeGroup(pg: PortGroup): Promise<void> {
-    const ok = await this.dialogs.confirm({ title: 'Remove Port Group', message: `Remove port group "${pg.name}" from ${pg.vswitch}?`, okLabel: 'Remove', danger: true });
+    const ok = await this.dialogs.confirm({ title: $localize`:@@ui_6c800ad2aaab:Remove Port Group`, message: `Remove port group "${pg.name}" from ${pg.vswitch}?`, okLabel: $localize`:@@ui_c3812fc4acb8:Remove`, danger: true });
     if (ok) await this.change('Remove port group', pg.name, () => this.api.removePortGroup(this.hostId(), pg.name));
   }
 
   protected async removeSwitch(sw: VSwitch): Promise<void> {
-    const ok = await this.dialogs.confirm({ title: 'Remove Virtual Switch', message: `Remove virtual switch "${sw.name}"?`, okLabel: 'Remove', danger: true });
+    const ok = await this.dialogs.confirm({ title: $localize`:@@ui_a1982a6c75bf:Remove Virtual Switch`, message: `Remove virtual switch "${sw.name}"?`, okLabel: $localize`:@@ui_c3812fc4acb8:Remove`, danger: true });
     if (ok) await this.change('Remove virtual switch', sw.name, () => this.api.removeVSwitch(this.hostId(), sw.name));
   }
 

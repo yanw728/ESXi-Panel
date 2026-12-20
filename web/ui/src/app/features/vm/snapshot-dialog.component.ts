@@ -19,28 +19,28 @@ import { ApiService, DialogService, InventoryService, TaskService, Vm, errorMess
         }
         <form clrForm clrLayout="horizontal" (ngSubmit)="save()">
           <clr-input-container>
-            <label>Name</label>
+            <label><ng-container i18n="@@ui_dcd1d5223f73">Name</ng-container></label>
             <input clrInput name="name" [(ngModel)]="name" size="40" />
           </clr-input-container>
           <clr-textarea-container>
-            <label>Description</label>
+            <label><ng-container i18n="@@ui_526e0087cc3f">Description</ng-container></label>
             <textarea clrTextarea name="description" rows="3" [(ngModel)]="description"></textarea>
           </clr-textarea-container>
           <clr-checkbox-container>
             <clr-checkbox-wrapper>
               <input type="checkbox" clrCheckbox name="memory" [(ngModel)]="memory" [disabled]="!poweredOn()" />
-              <label>Save the memory of the running machine</label>
+              <label><ng-container i18n="@@ui_f991f0de4d17">Save the memory of the running machine</ng-container></label>
             </clr-checkbox-wrapper>
             <clr-checkbox-wrapper>
               <input type="checkbox" clrCheckbox name="quiesce" [(ngModel)]="quiesce" [disabled]="!poweredOn() || memory" />
-              <label>Flush the guest file systems first (needs the guest tools)</label>
+              <label><ng-container i18n="@@ui_7fcb52e02101">Flush the guest file systems first (needs the guest tools)</ng-container></label>
             </clr-checkbox-wrapper>
           </clr-checkbox-container>
         </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" (click)="close()">Cancel</button>
-        <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!name.trim()" (click)="save()">Create</button>
+        <button type="button" class="btn btn-outline" (click)="close()"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+        <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!name.trim()" (click)="save()"><ng-container i18n="@@ui_4759498ac2a7">Create</ng-container></button>
       </div>
     </clr-modal>
   `,
@@ -53,7 +53,7 @@ export class SnapshotDialogComponent {
 
   readonly vm = input.required<Vm>();
 
-  protected name = `VM Snapshot ${new Date().toLocaleString('en-US')}`;
+  protected name = `VM Snapshot ${new Date().toLocaleString()}`;
   protected description = '';
   protected memory = false;
   protected quiesce = false;

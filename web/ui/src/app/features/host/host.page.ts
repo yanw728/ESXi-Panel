@@ -14,12 +14,12 @@ import { HostConfigureComponent } from './host-configure.component';
 import { HostNetworkComponent } from './host-network.component';
 
 const TABS: ObjectTab[] = [
-  { id: 'summary', label: 'Summary' },
-  { id: 'monitor', label: 'Monitor' },
-  { id: 'configure', label: 'Configure' },
-  { id: 'vms', label: 'VMs' },
-  { id: 'datastores', label: 'Datastores' },
-  { id: 'networks', label: 'Networks' },
+  { id: 'summary', label: $localize`:@@ui_8e76a94ac832:Summary` },
+  { id: 'monitor', label: $localize`:@@ui_4c2e1df4570b:Monitor` },
+  { id: 'configure', label: $localize`:@@ui_6defafa2caa6:Configure` },
+  { id: 'vms', label: $localize`:@@ui_ad72518f321b:VMs` },
+  { id: 'datastores', label: $localize`:@@ui_7b180047ed91:Datastores` },
+  { id: 'networks', label: $localize`:@@ui_ab2c47c3c77f:Networks` },
 ];
 
 @Component({
@@ -51,7 +51,7 @@ const TABS: ObjectTab[] = [
               <clr-alert-item>
                 <span class="alert-text">Host is not responding: {{ h.status?.last_error || 'connection failed' }}</span>
                 <div class="alert-actions">
-                  <button class="btn alert-action" (click)="dialogs.hostForm.set({ host: h })">Edit Connection Settings</button>
+                  <button class="btn alert-action" (click)="dialogs.hostForm.set({ host: h })"><ng-container i18n="@@ui_247e639b8ba5">Edit Connection Settings</ng-container></button>
                 </div>
               </clr-alert-item>
             </clr-alert>
@@ -64,7 +64,7 @@ const TABS: ObjectTab[] = [
             @case ('vms') {
               <div class="fc-toolbar">
                 <button class="btn btn-sm btn-outline" [disabled]="!h.status?.connected" (click)="dialogs.newVm.set({ hostId: h.id })">
-                  <cds-icon shape="plus"></cds-icon> New Virtual Machine
+                  <cds-icon shape="plus"></cds-icon> <ng-container i18n="@@ui_4fa7cbbdf333">New Virtual Machine</ng-container>
                 </button>
               </div>
               <app-vm-grid [vms]="vms()" />
@@ -82,28 +82,28 @@ const TABS: ObjectTab[] = [
               @if (h.status; as st) {
                 <div class="fc-cards">
                   <div class="card">
-                    <div class="card-header">Host Details</div>
+                    <div class="card-header"><ng-container i18n="@@ui_49935a26b9d3">Host Details</ng-container></div>
                     <div class="card-block">
                       <dl class="fc-props">
-                        <dt>Hypervisor</dt>
+                        <dt><ng-container i18n="@@ui_c54a6ec8eae2">Hypervisor</ng-container></dt>
                         <dd>{{ st.product }} {{ st.version }}{{ st.build ? ', ' + st.build : '' }}</dd>
-                        <dt>Processor Type</dt>
+                        <dt><ng-container i18n="@@ui_403722e7ae42">Processor Type</ng-container></dt>
                         <dd>{{ st.cpu_model || '--' }}</dd>
-                        <dt>Processor Sockets</dt>
+                        <dt><ng-container i18n="@@ui_c63970050c00">Processor Sockets</ng-container></dt>
                         <dd>{{ st.cpus || '--' }}</dd>
-                        <dt>Cores</dt>
+                        <dt><ng-container i18n="@@ui_7bff6181add2">Cores</ng-container></dt>
                         <dd>{{ st.cpu_cores || '--' }}</dd>
-                        <dt>Virtual Machines</dt>
+                        <dt><ng-container i18n="@@ui_80f20a91e5bd">Virtual Machines</ng-container></dt>
                         <dd>{{ st.vms_total ?? 0 }} ({{ st.vms_running ?? 0 }} powered on)</dd>
-                        <dt>State</dt>
+                        <dt><ng-container i18n="@@ui_a3b50c476732">State</ng-container></dt>
                         <dd>{{ !st.connected ? 'Not responding' : st.maintenance_mode ? 'Maintenance Mode' : 'Connected' }}</dd>
-                        <dt>Uptime</dt>
+                        <dt><ng-container i18n="@@ui_d63ab4711473">Uptime</ng-container></dt>
                         <dd>{{ st.uptime_seconds | uptime }}</dd>
                       </dl>
                     </div>
                   </div>
                   <div class="card">
-                    <div class="card-header">Resource usage</div>
+                    <div class="card-header"><ng-container i18n="@@ui_cafb2a6cb8d8">Resource usage</ng-container></div>
                     <div class="card-block">
                       <dl class="fc-props cpu">
                         <dt>CPU</dt>
@@ -114,18 +114,18 @@ const TABS: ObjectTab[] = [
                     </div>
                   </div>
                   <div class="card">
-                    <div class="card-header">Configuration</div>
+                    <div class="card-header"><ng-container i18n="@@ui_b332c3492d5e">Configuration</ng-container></div>
                     <div class="card-block">
                       <dl class="fc-props">
-                        <dt>License</dt>
+                        <dt><ng-container i18n="@@ui_c011d6097bfb">License</ng-container></dt>
                         <dd>{{ st.license_name || '--' }}</dd>
-                        <dt>Maintenance Mode</dt>
+                        <dt><ng-container i18n="@@ui_e5eb77edf7bf">Maintenance Mode</ng-container></dt>
                         <dd>{{ st.maintenance_mode ? 'Yes' : 'No' }}</dd>
                         <dt>SSH</dt>
                         <dd>{{ st.ssh_ok ? 'Running' : 'Not available' }}</dd>
-                        <dt>Boot Time</dt>
+                        <dt><ng-container i18n="@@ui_6374523c490b">Boot Time</ng-container></dt>
                         <dd>{{ (st.boot_time | date: 'medium') || '--' }}</dd>
-                        <dt>Address</dt>
+                        <dt><ng-container i18n="@@ui_56ef8f20955f">Address</ng-container></dt>
                         <dd>{{ h.address }}</dd>
                       </dl>
                     </div>

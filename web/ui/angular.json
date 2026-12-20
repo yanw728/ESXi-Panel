@@ -67,7 +67,11 @@
             },
             "allowedCommonJsDependencies": [
               "@novnc/novnc/lib/rfb"
-            ]
+            ],
+            "localize": [
+              "zh-Hans"
+            ],
+            "i18nMissingTranslation": "error"
           },
           "configurations": {
             "production": {
@@ -115,6 +119,18 @@
               "src/**/*.ts",
               "src/**/*.html"
             ]
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        }
+      },
+      "i18n": {
+        "sourceLocale": "en-US",
+        "locales": {
+          "zh-Hans": {
+            "translation": "src/locale/zh-Hans.json",
+            "subPath": ""
           }
         }
       }

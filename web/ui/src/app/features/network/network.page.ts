@@ -5,7 +5,7 @@ import { ApiService, HostNetwork, InventoryService } from '../../core';
 import { NotFoundComponent } from '../../shared/not-found.component';
 import { ObjectHeaderComponent, ObjectTab } from '../../shared/object-header.component';
 
-const TABS: ObjectTab[] = [{ id: 'summary', label: 'Summary' }];
+const TABS: ObjectTab[] = [{ id: 'summary', label: $localize`:@@ui_8e76a94ac832:Summary` }];
 
 @Component({
   selector: 'app-network-page',
@@ -18,27 +18,27 @@ const TABS: ObjectTab[] = [{ id: 'summary', label: 'Summary' }];
         <div class="fc-page-body">
           <div class="fc-cards">
             <div class="card">
-              <div class="card-header">Network Details</div>
+              <div class="card-header"><ng-container i18n="@@ui_3692020915a1">Network Details</ng-container></div>
               <div class="card-block">
                 <dl class="fc-props">
-                  <dt>Type</dt>
+                  <dt><ng-container i18n="@@ui_baaddf70fb5d">Type</ng-container></dt>
                   <dd>{{ e.item.type || '--' }}</dd>
-                  <dt>Host</dt>
+                  <dt><ng-container i18n="@@ui_4a823118b9ba">Host</ng-container></dt>
                   <dd><a [routerLink]="['/host', e.host.id]">{{ e.host.name }}</a></dd>
                   @if (portGroup(); as pg) {
-                    <dt>Virtual Switch</dt>
+                    <dt><ng-container i18n="@@ui_8c7e8254c19d">Virtual Switch</ng-container></dt>
                     <dd>{{ pg.vswitch }}</dd>
                     <dt>VLAN ID</dt>
                     <dd>{{ pg.vlan === 0 ? 'None (0)' : pg.vlan === 4095 ? 'All (4095)' : pg.vlan }}</dd>
-                    <dt>Uplinks</dt>
+                    <dt><ng-container i18n="@@ui_9a498c342e06">Uplinks</ng-container></dt>
                     <dd>{{ uplinks() || 'None (internal only)' }}</dd>
-                    <dt>Virtual Machines</dt>
+                    <dt><ng-container i18n="@@ui_80f20a91e5bd">Virtual Machines</ng-container></dt>
                     <dd>{{ pg.vms }}</dd>
                   }
                 </dl>
               </div>
               <div class="card-footer">
-                <a class="btn btn-sm btn-link" [routerLink]="['/host', e.host.id, 'networks']">Manage Virtual Switches and Port Groups</a>
+                <a class="btn btn-sm btn-link" [routerLink]="['/host', e.host.id, 'networks']"><ng-container i18n="@@ui_d19750bf13c9">Manage Virtual Switches and Port Groups</ng-container></a>
               </div>
             </div>
           </div>

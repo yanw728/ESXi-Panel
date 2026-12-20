@@ -10,36 +10,36 @@ import { ActionsService, DialogService, Host } from '../core';
   template: `
     <clr-dropdown>
       <button class="btn btn-link btn-sm fc-actions" clrDropdownTrigger>
-        Actions <cds-icon shape="angle" direction="down" size="12"></cds-icon>
+        <ng-container i18n="@@ui_ff8059dc6752">Actions</ng-container> <cds-icon shape="angle" direction="down" size="12"></cds-icon>
       </button>
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left">
         <h4 class="dropdown-header">Actions - {{ host().name }}</h4>
-        <button clrDropdownItem [clrDisabled]="!connected()" (click)="dialogs.newVm.set({ hostId: host().id })">New Virtual Machine...</button>
-        <button clrDropdownItem [clrDisabled]="!connected()" (click)="dialogs.isoDownload.set({ hostId: host().id })">Download ISO to Datastore...</button>
+        <button clrDropdownItem [clrDisabled]="!connected()" (click)="dialogs.newVm.set({ hostId: host().id })"><ng-container i18n="@@ui_5dd0dbf357a5">New Virtual Machine...</ng-container></button>
+        <button clrDropdownItem [clrDisabled]="!connected()" (click)="dialogs.isoDownload.set({ hostId: host().id })"><ng-container i18n="@@ui_76f288633a86">Download ISO to Datastore...</ng-container></button>
         <div class="dropdown-divider" role="separator"></div>
         <clr-dropdown>
-          <button clrDropdownTrigger>Connection</button>
+          <button clrDropdownTrigger><ng-container i18n="@@ui_639a40e82b9a">Connection</ng-container></button>
           <clr-dropdown-menu *clrIfOpen clrPosition="right-top">
-            <button clrDropdownItem (click)="actions.testHost(host())">Test Connection</button>
-            <button clrDropdownItem (click)="dialogs.hostForm.set({ host: host() })">Edit Connection Settings...</button>
+            <button clrDropdownItem (click)="actions.testHost(host())"><ng-container i18n="@@ui_c02977b07ec9">Test Connection</ng-container></button>
+            <button clrDropdownItem (click)="dialogs.hostForm.set({ host: host() })"><ng-container i18n="@@ui_acdf3fe1bcf6">Edit Connection Settings...</ng-container></button>
           </clr-dropdown-menu>
         </clr-dropdown>
         <clr-dropdown>
-          <button clrDropdownTrigger>Maintenance Mode</button>
+          <button clrDropdownTrigger><ng-container i18n="@@ui_e5eb77edf7bf">Maintenance Mode</ng-container></button>
           <clr-dropdown-menu *clrIfOpen clrPosition="right-top">
-            <button clrDropdownItem [clrDisabled]="!connected() || maintenance()" (click)="actions.setMaintenance(host(), true)">Enter Maintenance Mode</button>
-            <button clrDropdownItem [clrDisabled]="!connected() || !maintenance()" (click)="actions.setMaintenance(host(), false)">Exit Maintenance Mode</button>
+            <button clrDropdownItem [clrDisabled]="!connected() || maintenance()" (click)="actions.setMaintenance(host(), true)"><ng-container i18n="@@ui_b8af608171c9">Enter Maintenance Mode</ng-container></button>
+            <button clrDropdownItem [clrDisabled]="!connected() || !maintenance()" (click)="actions.setMaintenance(host(), false)"><ng-container i18n="@@ui_41d196825143">Exit Maintenance Mode</ng-container></button>
           </clr-dropdown-menu>
         </clr-dropdown>
         <clr-dropdown>
-          <button clrDropdownTrigger>Power</button>
+          <button clrDropdownTrigger><ng-container i18n="@@ui_848e96567d6b">Power</ng-container></button>
           <clr-dropdown-menu *clrIfOpen clrPosition="right-top">
-            <button clrDropdownItem [clrDisabled]="!connected()" (click)="actions.hostPower(host(), 'reboot')">Reboot</button>
-            <button clrDropdownItem [clrDisabled]="!connected()" (click)="actions.hostPower(host(), 'shutdown')">Shut Down</button>
+            <button clrDropdownItem [clrDisabled]="!connected()" (click)="actions.hostPower(host(), 'reboot')"><ng-container i18n="@@ui_fba023ca78eb">Reboot</ng-container></button>
+            <button clrDropdownItem [clrDisabled]="!connected()" (click)="actions.hostPower(host(), 'shutdown')"><ng-container i18n="@@ui_3e45a33d2260">Shut Down</ng-container></button>
           </clr-dropdown-menu>
         </clr-dropdown>
         <div class="dropdown-divider" role="separator"></div>
-        <button clrDropdownItem (click)="actions.removeHost(host())">Remove from Inventory</button>
+        <button clrDropdownItem (click)="actions.removeHost(host())"><ng-container i18n="@@ui_d927b086662d">Remove from Inventory</ng-container></button>
       </clr-dropdown-menu>
     </clr-dropdown>
   `,

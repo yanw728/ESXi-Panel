@@ -14,11 +14,11 @@ import { VmActionsComponent } from '../../shared/vm-actions.component';
 import { VmSnapshotsComponent } from './vm-snapshots.component';
 
 const TABS: ObjectTab[] = [
-  { id: 'summary', label: 'Summary' },
-  { id: 'monitor', label: 'Monitor' },
-  { id: 'datastores', label: 'Datastores' },
-  { id: 'networks', label: 'Networks' },
-  { id: 'snapshots', label: 'Snapshots' },
+  { id: 'summary', label: $localize`:@@ui_8e76a94ac832:Summary` },
+  { id: 'monitor', label: $localize`:@@ui_4c2e1df4570b:Monitor` },
+  { id: 'datastores', label: $localize`:@@ui_7b180047ed91:Datastores` },
+  { id: 'networks', label: $localize`:@@ui_ab2c47c3c77f:Networks` },
+  { id: 'snapshots', label: $localize`:@@ui_f187f78e07ef:Snapshots` },
 ];
 
 @Component({
@@ -43,19 +43,19 @@ const TABS: ObjectTab[] = [
     @if (vm(); as v) {
       <div class="fc-page">
         <app-object-header icon="vm" [title]="v.name" [vm]="v" [base]="['/vm', v.host_id, v.id]" [tabs]="tabs">
-          <button class="btn btn-icon btn-link btn-sm quick" title="Power On" [disabled]="v.power_state === 'poweredOn' || !!v.template" (click)="actions.vmPower(v, 'on')">
+          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_feff8bf79265" title="Power On" [disabled]="v.power_state === 'poweredOn' || !!v.template" (click)="actions.vmPower(v, 'on')">
             <cds-icon shape="play" solid status="success"></cds-icon>
           </button>
-          <button class="btn btn-icon btn-link btn-sm quick" title="Power Off" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.vmPower(v, 'off')">
+          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_2c8d5531091c" title="Power Off" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.vmPower(v, 'off')">
             <cds-icon shape="stop" solid status="danger"></cds-icon>
           </button>
-          <button class="btn btn-icon btn-link btn-sm quick" title="Open console" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.openConsole(v)">
+          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_f4063d1b2a07" title="Open console" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.openConsole(v)">
             <cds-icon shape="display"></cds-icon>
           </button>
-          <button class="btn btn-icon btn-link btn-sm quick" title="Edit Settings" (click)="dialogs.editVm.set(v)">
+          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_cddc5824575b" title="Edit Settings" (click)="dialogs.editVm.set(v)">
             <cds-icon shape="cog"></cds-icon>
           </button>
-          <button class="btn btn-icon btn-link btn-sm quick" title="Take Snapshot" (click)="dialogs.takeSnapshot.set(v)">
+          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_3a1e58cfe3de" title="Take Snapshot" (click)="dialogs.takeSnapshot.set(v)">
             <cds-icon shape="camera"></cds-icon>
           </button>
           <span class="divider"></span>
@@ -79,37 +79,37 @@ const TABS: ObjectTab[] = [
             @default {
               <div class="fc-cards">
                 <div class="card">
-                  <div class="card-header">Guest OS</div>
+                  <div class="card-header"><ng-container i18n="@@ui_ec75f2154255">Guest OS</ng-container></div>
                   <div class="card-block guest">
                     <div class="console-box">
                       <div class="console" [class.on]="v.power_state === 'poweredOn'">
                         <cds-icon shape="vm" size="36"></cds-icon>
                         <span>{{ v.power_state | power }}</span>
                       </div>
-                      <button class="btn btn-sm btn-link" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.openConsole(v)">Open console</button>
+                      <button class="btn btn-sm btn-link" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.openConsole(v)"><ng-container i18n="@@ui_f4063d1b2a07">Open console</ng-container></button>
                       <button class="btn btn-sm btn-link" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.openConsoleTab(v.host_id, v.id)">
-                        Open in New Tab <cds-icon shape="pop-out" size="12"></cds-icon>
+                        <ng-container i18n="@@ui_35e74c3a943d">Open in New Tab</ng-container> <cds-icon shape="pop-out" size="12"></cds-icon>
                       </button>
                     </div>
                     <dl class="fc-props">
-                      <dt>Power Status</dt>
+                      <dt><ng-container i18n="@@ui_41b9af63d3b7">Power Status</ng-container></dt>
                       <dd>{{ v.template ? 'Template' : (v.power_state | power) }}</dd>
-                      <dt>Guest OS</dt>
+                      <dt><ng-container i18n="@@ui_ec75f2154255">Guest OS</ng-container></dt>
                       <dd>{{ v.guest_full_name || v.guest_id || '--' }}</dd>
-                      <dt>Guest tools</dt>
+                      <dt><ng-container i18n="@@ui_8454cb6989fd">Guest tools</ng-container></dt>
                       <dd>{{ v.tools_status || '--' }}</dd>
-                      <dt>DNS Name</dt>
+                      <dt><ng-container i18n="@@ui_1bd40b44b160">DNS Name</ng-container></dt>
                       <dd>{{ v.guest_hostname || '--' }}</dd>
-                      <dt>IP Addresses</dt>
+                      <dt><ng-container i18n="@@ui_0e856338cd9c">IP Addresses</ng-container></dt>
                       <dd>{{ v.ip_address || '--' }}</dd>
-                      <dt>Uptime</dt>
+                      <dt><ng-container i18n="@@ui_d63ab4711473">Uptime</ng-container></dt>
                       <dd>{{ v.uptime_seconds | uptime }}</dd>
                     </dl>
                   </div>
                 </div>
 
                 <div class="card">
-                  <div class="card-header">Resource usage</div>
+                  <div class="card-header"><ng-container i18n="@@ui_cafb2a6cb8d8">Resource usage</ng-container></div>
                   <div class="card-block">
                     <dl class="fc-props cpu">
                       <dt>CPU</dt>
@@ -117,21 +117,21 @@ const TABS: ObjectTab[] = [
                     </dl>
                     <app-usage-meter label="Memory" [used]="v.guest_memory_mb ?? 0" [total]="v.memory_mb" [format]="formatMb" />
                     <dl class="fc-props">
-                      <dt>Host Memory</dt>
+                      <dt><ng-container i18n="@@ui_fda9d3f442e3">Host Memory</ng-container></dt>
                       <dd>{{ v.host_memory_mb ?? 0 | mb }} consumed</dd>
-                      <dt>Storage</dt>
+                      <dt><ng-container i18n="@@ui_a69c4dece144">Storage</ng-container></dt>
                       <dd>{{ provisionedGb() }} GB provisioned</dd>
                     </dl>
                   </div>
                 </div>
 
                 <div class="card">
-                  <div class="card-header">Hardware</div>
+                  <div class="card-header"><ng-container i18n="@@ui_7975300f01bc">Hardware</ng-container></div>
                   <div class="card-block">
                     <dl class="fc-props">
                       <dt>CPU</dt>
                       <dd>{{ v.num_cpus }} CPU(s){{ v.cores_per_socket ? ', ' + v.cores_per_socket + ' core(s) per socket' : '' }}</dd>
-                      <dt>Memory</dt>
+                      <dt><ng-container i18n="@@ui_c3963aedaac6">Memory</ng-container></dt>
                       <dd>{{ v.memory_mb | mb }}</dd>
                       @for (d of v.disks ?? []; track d.key) {
                         <dt>{{ d.label || 'Hard disk' }}</dt>
@@ -146,27 +146,27 @@ const TABS: ObjectTab[] = [
                         <dd>{{ c.iso || 'Client Device (no media)' }}</dd>
                       }
                       @if (v.usb_controller) {
-                        <dt>USB controller</dt>
+                        <dt><ng-container i18n="@@ui_ad7b7e9a3729">USB controller</ng-container></dt>
                         <dd>{{ v.usb_controller === 'usb3' ? 'USB 3.1' : 'USB 2.0' }}</dd>
                       }
-                      <dt>Firmware</dt>
+                      <dt><ng-container i18n="@@ui_c2a314c3b32b">Firmware</ng-container></dt>
                       <dd>{{ v.firmware === 'efi' ? 'EFI' : 'BIOS' }}</dd>
-                      <dt>Hardware version</dt>
+                      <dt><ng-container i18n="@@ui_9d7da81a1e5f">Hardware version</ng-container></dt>
                       <dd>{{ v.hardware_version || '--' }}</dd>
                     </dl>
                   </div>
                   <div class="card-footer">
-                    <button class="btn btn-sm btn-link" (click)="dialogs.editVm.set(v)">Edit</button>
+                    <button class="btn btn-sm btn-link" (click)="dialogs.editVm.set(v)"><ng-container i18n="@@ui_464c4ffd019e">Edit</ng-container></button>
                   </div>
                 </div>
 
                 <div class="card">
-                  <div class="card-header">Placement</div>
+                  <div class="card-header"><ng-container i18n="@@ui_4df9939944a7">Placement</ng-container></div>
                   <div class="card-block">
                     <dl class="fc-props">
-                      <dt>Host</dt>
+                      <dt><ng-container i18n="@@ui_4a823118b9ba">Host</ng-container></dt>
                       <dd><a [routerLink]="['/host', v.host_id]">{{ hostName() }}</a></dd>
-                      <dt>Networks</dt>
+                      <dt><ng-container i18n="@@ui_ab2c47c3c77f">Networks</ng-container></dt>
                       <dd>
                         @for (n of v.networks ?? []; track n) {
                           <div><a [routerLink]="['/network', v.host_id, n]">{{ n }}</a></div>
@@ -174,7 +174,7 @@ const TABS: ObjectTab[] = [
                           --
                         }
                       </dd>
-                      <dt>Storage</dt>
+                      <dt><ng-container i18n="@@ui_a69c4dece144">Storage</ng-container></dt>
                       <dd>
                         @for (d of v.datastores ?? []; track d) {
                           <div><a [routerLink]="['/datastore', v.host_id, d]">{{ d }}</a></div>
@@ -187,26 +187,26 @@ const TABS: ObjectTab[] = [
                 </div>
 
                 <div class="card">
-                  <div class="card-header">Files and snapshots</div>
+                  <div class="card-header"><ng-container i18n="@@ui_266a346c6719">Files and snapshots</ng-container></div>
                   <div class="card-block">
                     <dl class="fc-props">
-                      <dt>VM Config File</dt>
+                      <dt><ng-container i18n="@@ui_2ad113831bf3">VM Config File</ng-container></dt>
                       <dd>{{ v.vmx_path || '--' }}</dd>
                       <dt>UUID</dt>
                       <dd>{{ v.uuid || '--' }}</dd>
-                      <dt>Snapshots</dt>
+                      <dt><ng-container i18n="@@ui_f187f78e07ef">Snapshots</ng-container></dt>
                       <dd><a [routerLink]="['/vm', v.host_id, v.id, 'snapshots']">{{ v.snapshot_count }}</a></dd>
-                      <dt>Last Boot</dt>
+                      <dt><ng-container i18n="@@ui_13d6bc55cbf5">Last Boot</ng-container></dt>
                       <dd>{{ (v.boot_time | date: 'medium') || '--' }}</dd>
                     </dl>
                   </div>
                 </div>
 
                 <div class="card">
-                  <div class="card-header">Notes</div>
+                  <div class="card-header"><ng-container i18n="@@ui_8a7525b1492f">Notes</ng-container></div>
                   <div class="card-block notes">{{ v.annotation || 'No notes' }}</div>
                   <div class="card-footer">
-                    <button class="btn btn-sm btn-link" (click)="dialogs.editVm.set(v)">Edit</button>
+                    <button class="btn btn-sm btn-link" (click)="dialogs.editVm.set(v)"><ng-container i18n="@@ui_464c4ffd019e">Edit</ng-container></button>
                   </div>
                 </div>
               </div>

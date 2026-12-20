@@ -11,9 +11,9 @@ import { DatastoreFilesComponent } from './datastore-files.component';
 import { DatastoreHealthComponent } from './datastore-health.component';
 
 const TABS: ObjectTab[] = [
-  { id: 'summary', label: 'Summary' },
-  { id: 'files', label: 'Files' },
-  { id: 'vms', label: 'VMs' },
+  { id: 'summary', label: $localize`:@@ui_8e76a94ac832:Summary` },
+  { id: 'files', label: $localize`:@@ui_abc7e9892806:Files` },
+  { id: 'vms', label: $localize`:@@ui_ad72518f321b:VMs` },
 ];
 
 @Component({
@@ -25,12 +25,12 @@ const TABS: ObjectTab[] = [
         <app-object-header icon="storage" [title]="e.item.name" [base]="['/datastore', e.host.id, e.item.name]" [tabs]="tabs">
           <clr-dropdown>
             <button class="btn btn-link btn-sm fc-actions" clrDropdownTrigger>
-              Actions <cds-icon shape="angle" direction="down" size="12"></cds-icon>
+              <ng-container i18n="@@ui_ff8059dc6752">Actions</ng-container> <cds-icon shape="angle" direction="down" size="12"></cds-icon>
             </button>
             <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left">
               <h4 class="dropdown-header">Actions - {{ e.item.name }}</h4>
-              <button clrDropdownItem [routerLink]="['/datastore', e.host.id, e.item.name, 'files']">Browse Files</button>
-              <button clrDropdownItem (click)="dialogs.isoDownload.set({ hostId: e.host.id, datastore: e.item.name })">Download ISO to Datastore...</button>
+              <button clrDropdownItem [routerLink]="['/datastore', e.host.id, e.item.name, 'files']"><ng-container i18n="@@ui_edb76fbee38a">Browse Files</ng-container></button>
+              <button clrDropdownItem (click)="dialogs.isoDownload.set({ hostId: e.host.id, datastore: e.item.name })"><ng-container i18n="@@ui_76f288633a86">Download ISO to Datastore...</ng-container></button>
             </clr-dropdown-menu>
           </clr-dropdown>
         </app-object-header>
@@ -46,16 +46,16 @@ const TABS: ObjectTab[] = [
             @default {
               <div class="fc-cards">
                 <div class="card">
-                  <div class="card-header">Details</div>
+                  <div class="card-header"><ng-container i18n="@@ui_45989de49fb7">Details</ng-container></div>
                   <div class="card-block">
                     <dl class="fc-props">
-                      <dt>Type</dt>
+                      <dt><ng-container i18n="@@ui_baaddf70fb5d">Type</ng-container></dt>
                       <dd>{{ e.item.type || '--' }}</dd>
-                      <dt>Status</dt>
+                      <dt><ng-container i18n="@@ui_920e413c7d41">Status</ng-container></dt>
                       <dd>{{ e.item.accessible ? 'Normal' : 'Inaccessible' }}</dd>
-                      <dt>Host</dt>
+                      <dt><ng-container i18n="@@ui_4a823118b9ba">Host</ng-container></dt>
                       <dd><a [routerLink]="['/host', e.host.id]">{{ e.host.name }}</a></dd>
-                      <dt>Virtual Machines</dt>
+                      <dt><ng-container i18n="@@ui_80f20a91e5bd">Virtual Machines</ng-container></dt>
                       <dd>{{ vms().length }}</dd>
                       <dt>URL</dt>
                       <dd>{{ e.item.url || '--' }}</dd>
@@ -63,13 +63,13 @@ const TABS: ObjectTab[] = [
                   </div>
                 </div>
                 <div class="card">
-                  <div class="card-header">Resource usage</div>
+                  <div class="card-header"><ng-container i18n="@@ui_cafb2a6cb8d8">Resource usage</ng-container></div>
                   <div class="card-block">
                     <app-usage-meter label="Storage" [used]="e.item.capacity_bytes - e.item.free_bytes" [total]="e.item.capacity_bytes" [format]="formatBytes" />
                   </div>
                 </div>
                 <div class="card">
-                  <div class="card-header">Disk Health</div>
+                  <div class="card-header"><ng-container i18n="@@ui_62772dfde765">Disk Health</ng-container></div>
                   <div class="card-block">
                     <app-datastore-health [hostId]="e.host.id" [datastore]="e.item.name" />
                   </div>

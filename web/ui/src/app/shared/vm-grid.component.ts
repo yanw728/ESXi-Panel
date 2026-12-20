@@ -24,32 +24,32 @@ interface VmRow {
   imports: [ClarityModule, RouterLink, ObjectIconComponent, MbPipe, PowerPipe],
   template: `
     <clr-datagrid class="datagrid-compact" [clrDgLoading]="loading()">
-      <clr-dg-column [clrDgField]="'name'" [clrDgSortOrder]="1">Name</clr-dg-column>
-      <clr-dg-column [clrDgField]="'state'">State</clr-dg-column>
-      <clr-dg-column [clrDgField]="'guest'">Guest OS</clr-dg-column>
-      <clr-dg-column [clrDgField]="'ip'">IP Address</clr-dg-column>
-      <clr-dg-column [clrDgSortBy]="'cpus'">CPUs</clr-dg-column>
-      <clr-dg-column [clrDgSortBy]="'memory'">Memory Size</clr-dg-column>
-      <clr-dg-column [clrDgSortBy]="'hostCpu'">Host CPU</clr-dg-column>
-      <clr-dg-column [clrDgSortBy]="'hostMem'">Host Mem</clr-dg-column>
+      <clr-dg-column [clrDgField]="'name'" [clrDgSortOrder]="1"><ng-container i18n="@@ui_dcd1d5223f73">Name</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgField]="'state'"><ng-container i18n="@@ui_a3b50c476732">State</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgField]="'guest'"><ng-container i18n="@@ui_ec75f2154255">Guest OS</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgField]="'ip'"><ng-container i18n="@@ui_3c3de0c91c5f">IP Address</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgSortBy]="'cpus'"><ng-container i18n="@@ui_c3f194159e0a">CPUs</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgSortBy]="'memory'"><ng-container i18n="@@ui_d40c2ab848fd">Memory Size</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgSortBy]="'hostCpu'"><ng-container i18n="@@ui_aee424d70682">Host CPU</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgSortBy]="'hostMem'"><ng-container i18n="@@ui_7a7ea2295a98">Host Mem</ng-container></clr-dg-column>
       @if (showHost()) {
-        <clr-dg-column [clrDgField]="'host'">Host</clr-dg-column>
+        <clr-dg-column [clrDgField]="'host'"><ng-container i18n="@@ui_4a823118b9ba">Host</ng-container></clr-dg-column>
       }
 
       <clr-dg-placeholder>No virtual machines found</clr-dg-placeholder>
 
       <clr-dg-row *clrDgItems="let row of rows(); trackBy: trackRow" [clrDgItem]="row">
         <clr-dg-action-overflow>
-          <button class="action-item" [disabled]="row.vm.power_state === 'poweredOn' || !!row.vm.template" (click)="actions.vmPower(row.vm, 'on')">Power On</button>
-          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.vmPower(row.vm, 'shutdown_guest')">Shut Down Guest OS</button>
-          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.vmPower(row.vm, 'off')">Power Off</button>
-          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.openConsole(row.vm)">Open console</button>
-          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.openConsoleTab(row.vm.host_id, row.vm.id)">Open console in a new tab</button>
-          <button class="action-item" (click)="dialogs.takeSnapshot.set(row.vm)">Take Snapshot...</button>
-          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOff'" (click)="dialogs.cloneVm.set({ vm: row.vm, template: false })">Clone...</button>
-          <button class="action-item" (click)="dialogs.migrateVm.set(row.vm)">Migrate...</button>
-          <button class="action-item" (click)="dialogs.editVm.set(row.vm)">Edit Settings...</button>
-          <button class="action-item" (click)="actions.deleteVm(row.vm)">Delete from Disk</button>
+          <button class="action-item" [disabled]="row.vm.power_state === 'poweredOn' || !!row.vm.template" (click)="actions.vmPower(row.vm, 'on')"><ng-container i18n="@@ui_feff8bf79265">Power On</ng-container></button>
+          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.vmPower(row.vm, 'shutdown_guest')"><ng-container i18n="@@ui_70d27d4f12a1">Shut Down Guest OS</ng-container></button>
+          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.vmPower(row.vm, 'off')"><ng-container i18n="@@ui_2c8d5531091c">Power Off</ng-container></button>
+          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.openConsole(row.vm)"><ng-container i18n="@@ui_f4063d1b2a07">Open console</ng-container></button>
+          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.openConsoleTab(row.vm.host_id, row.vm.id)"><ng-container i18n="@@ui_87734809f6e8">Open console in a new tab</ng-container></button>
+          <button class="action-item" (click)="dialogs.takeSnapshot.set(row.vm)"><ng-container i18n="@@ui_082fa92ea487">Take Snapshot...</ng-container></button>
+          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOff'" (click)="dialogs.cloneVm.set({ vm: row.vm, template: false })"><ng-container i18n="@@ui_58cc99a83989">Clone...</ng-container></button>
+          <button class="action-item" (click)="dialogs.migrateVm.set(row.vm)"><ng-container i18n="@@ui_1c1ed011b575">Migrate...</ng-container></button>
+          <button class="action-item" (click)="dialogs.editVm.set(row.vm)"><ng-container i18n="@@ui_c7ba98d09c83">Edit Settings...</ng-container></button>
+          <button class="action-item" (click)="actions.deleteVm(row.vm)"><ng-container i18n="@@ui_36f5f91a5e91">Delete from Disk</ng-container></button>
         </clr-dg-action-overflow>
         <clr-dg-cell>
           <app-object-icon shape="vm" [vm]="row.vm" />

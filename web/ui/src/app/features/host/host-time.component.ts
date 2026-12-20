@@ -30,11 +30,11 @@ const SKEW_WARNING_MS = 60_000;
         </clr-alert>
       }
       <dl class="fc-props">
-        <dt>Date &amp; Time on host</dt>
+        <dt><ng-container i18n="@@ui_13ee78464a39">Date &amp; Time on host</ng-container></dt>
         <dd>{{ t.now | date: 'MM/dd/yyyy, h:mm:ss a' }} (shown in your time zone)</dd>
-        <dt>Network Time Protocol</dt>
+        <dt><ng-container i18n="@@ui_0195ec5496c8">Network Time Protocol</ng-container></dt>
         <dd>{{ t.ntp_enabled ? 'Enabled' : 'Disabled' }}</dd>
-        <dt>NTP Servers</dt>
+        <dt><ng-container i18n="@@ui_5538cc49832d">NTP Servers</ng-container></dt>
         <dd>{{ t.ntp_servers.join(', ') || '--' }}</dd>
       </dl>
 
@@ -43,15 +43,15 @@ const SKEW_WARNING_MS = 60_000;
           <label>NTP</label>
           <clr-checkbox-wrapper>
             <input type="checkbox" clrCheckbox name="enabled" [(ngModel)]="enabled" />
-            <label>Enable (synchronize the host clock with the servers below)</label>
+            <label><ng-container i18n="@@ui_ef9e50ac26ae">Enable (synchronize the host clock with the servers below)</ng-container></label>
           </clr-checkbox-wrapper>
         </clr-checkbox-container>
         <clr-input-container>
-          <label>NTP Servers</label>
+          <label><ng-container i18n="@@ui_5538cc49832d">NTP Servers</ng-container></label>
           <input clrInput name="servers" [(ngModel)]="servers" size="50" placeholder="0.pool.ntp.org, 1.pool.ntp.org" />
-          <clr-control-helper>Comma separated host names or IP addresses</clr-control-helper>
+          <clr-control-helper><ng-container i18n="@@ui_8138fdcfa7fb">Comma separated host names or IP addresses</ng-container></clr-control-helper>
         </clr-input-container>
-        <button type="submit" class="btn btn-sm btn-primary" [disabled]="enabled && serverList().length === 0">Save</button>
+        <button type="submit" class="btn btn-sm btn-primary" [disabled]="enabled && serverList().length === 0"><ng-container i18n="@@ui_1509f561f241">Save</ng-container></button>
       </form>
       <p class="fc-muted">After enabling NTP, start the "NTP Daemon" service (and set it to start with the host) under Services.</p>
     } @else if (!error()) {

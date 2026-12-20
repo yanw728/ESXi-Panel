@@ -8,10 +8,10 @@ import { ObjectIconComponent } from '../shared/object-icon.component';
 type NavView = 'hosts' | 'vms' | 'storage' | 'network';
 
 const VIEWS: { id: NavView; icon: string; title: string }[] = [
-  { id: 'hosts', icon: 'cluster', title: 'Hosts and Clusters' },
-  { id: 'vms', icon: 'vm', title: 'VMs and Templates' },
-  { id: 'storage', icon: 'storage', title: 'Storage' },
-  { id: 'network', icon: 'network-globe', title: 'Networking' },
+  { id: 'hosts', icon: 'cluster', title: $localize`:@@ui_c3e4f56910e9:Hosts and Clusters` },
+  { id: 'vms', icon: 'vm', title: $localize`:@@ui_0e02296f9417:VMs and Templates` },
+  { id: 'storage', icon: 'storage', title: $localize`:@@ui_a69c4dece144:Storage` },
+  { id: 'network', icon: 'network-globe', title: $localize`:@@ui_204de4b6d5a3:Networking` },
 ];
 
 /** Left object navigator: four inventory views over the same tree root. */
@@ -38,7 +38,7 @@ const VIEWS: { id: NavView; icon: string; title: string }[] = [
       <clr-tree>
         <clr-tree-node [clrExpanded]="true">
           <a class="clr-treenode-link" routerLink="/root" routerLinkActive="active">
-            <app-object-icon shape="building" />Hostwarden
+            <app-object-icon shape="building" /><ng-container i18n="@@ui_250ef2db3435">Hostwarden</ng-container>
           </a>
 
           <!-- One flat @for per view: nodes nested in @switch would not be projected as tree children. -->
@@ -78,7 +78,7 @@ const VIEWS: { id: NavView; icon: string; title: string }[] = [
           }
           @if (view() === 'vms') {
             <clr-tree-node [clrExpanded]="true">
-              <a class="clr-treenode-link"> <app-object-icon shape="folder" />Templates </a>
+              <a class="clr-treenode-link"> <app-object-icon shape="folder" /><ng-container i18n="@@ui_56b564b75c7f">Templates</ng-container> </a>
               @for (vm of templates(); track vm.host_id + '/' + vm.id) {
                 <clr-tree-node>
                   <a
@@ -126,7 +126,7 @@ const VIEWS: { id: NavView; icon: string; title: string }[] = [
       </clr-tree>
 
       @if (!inventory.loaded()) {
-        <div class="state"><clr-spinner clrInline></clr-spinner> Loading...</div>
+        <div class="state"><clr-spinner clrInline></clr-spinner> <ng-container i18n="@@ui_47d2a515ef2f">Loading...</ng-container></div>
       } @else if (inventory.error()) {
         <div class="state error">{{ inventory.error() }}</div>
       }

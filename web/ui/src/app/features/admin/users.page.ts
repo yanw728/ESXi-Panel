@@ -23,7 +23,7 @@ interface UserForm {
     <div class="fc-page">
       <header>
         <cds-icon shape="users" size="24"></cds-icon>
-        <span class="name">Users and Roles</span>
+        <span class="name"><ng-container i18n="@@ui_bbd859c104c3">Users and Roles</ng-container></span>
       </header>
       <div class="fc-page-body">
         @if (error()) {
@@ -32,14 +32,14 @@ interface UserForm {
           </clr-alert>
         }
         <div class="fc-toolbar">
-          <button class="btn btn-sm btn-outline" (click)="openAdd()">Add User...</button>
+          <button class="btn btn-sm btn-outline" (click)="openAdd()"><ng-container i18n="@@ui_fa9c972bf4fd">Add User...</ng-container></button>
         </div>
         <table class="table table-compact">
           <thead>
             <tr>
-              <th class="left">User name</th>
-              <th class="left">Role</th>
-              <th class="left">Created</th>
+              <th class="left"><ng-container i18n="@@ui_b82e11da3bc1">User name</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_14736a2eb9f4">Role</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_d70b9e24bca2">Created</ng-container></th>
               <th></th>
             </tr>
           </thead>
@@ -50,8 +50,8 @@ interface UserForm {
                 <td class="left">{{ roleName(u.role) }}</td>
                 <td class="left">{{ u.created_at | date: 'MM/dd/yyyy, h:mm a' }}</td>
                 <td class="right">
-                  <button class="btn btn-sm btn-link" (click)="openEdit(u)">Edit...</button>
-                  <button class="btn btn-sm btn-link" [disabled]="u.username === auth.username()" (click)="remove(u)">Delete</button>
+                  <button class="btn btn-sm btn-link" (click)="openEdit(u)"><ng-container i18n="@@ui_dad54c96a5d3">Edit...</ng-container></button>
+                  <button class="btn btn-sm btn-link" [disabled]="u.username === auth.username()" (click)="remove(u)"><ng-container i18n="@@ui_e2d0a54968ea">Delete</ng-container></button>
                 </td>
               </tr>
             }
@@ -76,12 +76,12 @@ interface UserForm {
           <form clrForm clrLayout="horizontal" (ngSubmit)="save()">
             @if (!f.user) {
               <clr-input-container>
-                <label>User name</label>
+                <label><ng-container i18n="@@ui_b82e11da3bc1">User name</ng-container></label>
                 <input clrInput name="username" [(ngModel)]="f.username" autocomplete="off" maxlength="64" />
               </clr-input-container>
             }
             <clr-select-container>
-              <label>Role</label>
+              <label><ng-container i18n="@@ui_14736a2eb9f4">Role</ng-container></label>
               <select clrSelect name="role" [(ngModel)]="f.role">
                 @for (r of allRoles(); track r.id) {
                   <option [value]="r.id">{{ r.name }}</option>
@@ -96,8 +96,8 @@ interface UserForm {
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" (click)="form.set(null)">Cancel</button>
-          <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!valid(f)" (click)="save()">OK</button>
+          <button type="button" class="btn btn-outline" (click)="form.set(null)"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+          <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!valid(f)" (click)="save()"><ng-container i18n="@@ui_565339bc4d33">OK</ng-container></button>
         </div>
       </clr-modal>
     }
@@ -200,7 +200,7 @@ export class UsersPage implements OnInit {
   }
 
   protected async remove(user: User): Promise<void> {
-    const ok = await this.dialogs.confirm({ title: 'Delete User', message: `Delete the user "${user.username}"? Their sessions end immediately.`, okLabel: 'Delete', danger: true });
+    const ok = await this.dialogs.confirm({ title: $localize`:@@ui_4e920cc9cc7c:Delete User`, message: `Delete the user "${user.username}"? Their sessions end immediately.`, okLabel: $localize`:@@ui_e2d0a54968ea:Delete`, danger: true });
     if (!ok) return;
     try {
       await this.api.deleteUser(user.id);

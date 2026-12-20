@@ -41,27 +41,27 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
         <form clrForm clrLayout="horizontal">
           @if (schedule()) {
             <clr-radio-container clrInline>
-              <label>Task</label>
+              <label><ng-container i18n="@@ui_4bc74b21357c">Task</ng-container></label>
               <clr-radio-wrapper>
                 <input type="radio" clrRadio name="kind" value="backup" [(ngModel)]="kind" />
-                <label>Backup</label>
+                <label><ng-container i18n="@@ui_838557924a5c">Backup</ng-container></label>
               </clr-radio-wrapper>
               <clr-radio-wrapper>
                 <input type="radio" clrRadio name="kind" value="snapshot" [(ngModel)]="kind" />
-                <label>Snapshot</label>
+                <label><ng-container i18n="@@ui_6ad27bd4ec33">Snapshot</ng-container></label>
               </clr-radio-wrapper>
             </clr-radio-container>
             <clr-select-container>
-              <label>Run</label>
+              <label><ng-container i18n="@@ui_00d60e31a4e6">Run</ng-container></label>
               <select clrSelect name="frequency" [(ngModel)]="frequency">
-                <option value="hourly">Every hour</option>
-                <option value="daily">Every day</option>
-                <option value="weekly">Every week</option>
+                <option value="hourly"><ng-container i18n="@@ui_a4bac4655d45">Every hour</ng-container></option>
+                <option value="daily"><ng-container i18n="@@ui_c4e42b974c33">Every day</ng-container></option>
+                <option value="weekly"><ng-container i18n="@@ui_1b7e18513af4">Every week</ng-container></option>
               </select>
             </clr-select-container>
             @if (frequency === 'weekly') {
               <clr-select-container>
-                <label>On</label>
+                <label><ng-container i18n="@@ui_130011756125">On</ng-container></label>
                 <select clrSelect name="weekday" [(ngModel)]="weekday">
                   @for (d of weekdays; track $index) {
                     <option [ngValue]="$index">{{ d }}</option>
@@ -82,7 +82,7 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 
           @if (kind === 'backup') {
             <clr-select-container>
-              <label>Datastore</label>
+              <label><ng-container i18n="@@ui_37394b767d69">Datastore</ng-container></label>
               <select clrSelect name="datastore" [(ngModel)]="datastore">
                 @for (d of datastores(); track d.name) {
                   <option [value]="d.name">{{ d.name }} ({{ d.free_bytes | bytes }} free)</option>
@@ -92,14 +92,14 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
             </clr-select-container>
             @if (otherHosts().length > 0) {
               <clr-select-container>
-                <label>Then move to</label>
+                <label><ng-container i18n="@@ui_9a5b4b29f701">Then move to</ng-container></label>
                 <select clrSelect name="targetHost" [ngModel]="targetHost()" (ngModelChange)="selectTargetHost($event)">
                   <option value="">Keep it on {{ hostName() }}</option>
                   @for (h of otherHosts(); track h.id) {
                     <option [value]="h.id">{{ h.name }}</option>
                   }
                 </select>
-                <clr-control-helper>A copy on another host survives the loss of this one</clr-control-helper>
+                <clr-control-helper><ng-container i18n="@@ui_a409beb6206e">A copy on another host survives the loss of this one</ng-container></clr-control-helper>
               </clr-select-container>
               @if (targetHost()) {
                 <clr-select-container>
@@ -114,7 +114,7 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
             }
           }
           <clr-input-container>
-            <label>Keep</label>
+            <label><ng-container i18n="@@ui_183f00f483d3">Keep</ng-container></label>
             <input clrInput type="number" name="keep" min="0" max="365" [(ngModel)]="keep" />
             <clr-control-helper>
               {{ kind === 'backup' ? 'Backups of this virtual machine to keep at the destination' : 'Scheduled snapshots to keep' }} (0 = all)
@@ -132,7 +132,7 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
         </p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" (click)="close()">Cancel</button>
+        <button type="button" class="btn btn-outline" (click)="close()"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
         <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!valid()" (click)="submit()">
           {{ schedule() ? 'Save' : 'Back Up' }}
         </button>

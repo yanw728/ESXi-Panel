@@ -14,13 +14,13 @@ const NAV: { group: string; items: { id: Section; label: string }[] }[] = [
   {
     group: 'System',
     items: [
-      { id: 'connection', label: 'Connection' },
-      { id: 'services', label: 'Services' },
-      { id: 'time', label: 'Time Configuration' },
-      { id: 'esxcli', label: 'ESXCLI Console' },
+      { id: 'connection', label: $localize`:@@ui_639a40e82b9a:Connection` },
+      { id: 'services', label: $localize`:@@ui_604dce445e32:Services` },
+      { id: 'time', label: $localize`:@@ui_bda6b5cb4931:Time Configuration` },
+      { id: 'esxcli', label: $localize`:@@ui_ae7156aa96c2:ESXCLI Console` },
     ],
   },
-  { group: 'Networking', items: [{ id: 'vswitches', label: 'Virtual switches' }] },
+  { group: 'Networking', items: [{ id: 'vswitches', label: $localize`:@@ui_c8795a0f8411:Virtual switches` }] },
 ];
 
 /** The Configure tab of a host: a section list on the left, the selected section on the right. */
@@ -53,20 +53,20 @@ const NAV: { group: string; items: { id: Section; label: string }[] }[] = [
         }
         @default {
           <dl class="fc-props">
-            <dt>Address</dt>
+            <dt><ng-container i18n="@@ui_56ef8f20955f">Address</ng-container></dt>
             <dd>{{ host().address }}</dd>
-            <dt>User name</dt>
+            <dt><ng-container i18n="@@ui_b82e11da3bc1">User name</ng-container></dt>
             <dd>{{ host().username }}</dd>
             <dt>SSH</dt>
             <dd>{{ host().ssh_enabled ? 'Enabled, port ' + (host().ssh_port || 22) : 'Disabled' }}</dd>
-            <dt>SSH status</dt>
+            <dt><ng-container i18n="@@ui_7ff808b1a578">SSH status</ng-container></dt>
             <dd>{{ host().status?.ssh_ok ? 'Running' : 'Not available' }}</dd>
-            <dt>Added</dt>
+            <dt><ng-container i18n="@@ui_6b02e0d363a4">Added</ng-container></dt>
             <dd>{{ host().created_at | date: 'medium' }}</dd>
           </dl>
           <div class="fc-toolbar">
-            <button class="btn btn-sm btn-outline" (click)="actions.testHost(host())">Test Connection</button>
-            <button class="btn btn-sm btn-outline" (click)="dialogs.hostForm.set({ host: host() })">Edit...</button>
+            <button class="btn btn-sm btn-outline" (click)="actions.testHost(host())"><ng-container i18n="@@ui_c02977b07ec9">Test Connection</ng-container></button>
+            <button class="btn btn-sm btn-outline" (click)="dialogs.hostForm.set({ host: host() })"><ng-container i18n="@@ui_dad54c96a5d3">Edit...</ng-container></button>
           </div>
         }
       }

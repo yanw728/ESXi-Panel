@@ -26,7 +26,7 @@ import {
   imports: [ClarityModule, FormsModule, BytesPipe],
   template: `
     <clr-modal [clrModalOpen]="true" (clrModalOpenChange)="close()" [clrModalStaticBackdrop]="true" clrModalSize="lg">
-      <h3 class="modal-title">Migrate <span class="fc-muted">| {{ vm().name }}</span></h3>
+      <h3 class="modal-title"><ng-container i18n="@@ui_f988ed29d81b">Migrate</ng-container> <span class="fc-muted">| {{ vm().name }}</span></h3>
       <div class="modal-body">
         @if (targets().length === 0) {
           <clr-alert clrAlertType="info" [clrAlertClosable]="false">
@@ -35,7 +35,7 @@ import {
         } @else {
           <form clrForm clrLayout="horizontal">
             <clr-select-container>
-              <label>Target host</label>
+              <label><ng-container i18n="@@ui_9e023be85919">Target host</ng-container></label>
               <select clrSelect name="host" [ngModel]="hostId()" (ngModelChange)="selectHost($event)">
                 @for (h of targets(); track h.id) {
                   <option [value]="h.id">{{ h.name }} ({{ h.address }})</option>
@@ -43,7 +43,7 @@ import {
               </select>
             </clr-select-container>
             <clr-select-container>
-              <label>Target datastore</label>
+              <label><ng-container i18n="@@ui_74f37127aa05">Target datastore</ng-container></label>
               <select clrSelect name="datastore" [ngModel]="datastore()" (ngModelChange)="selectDatastore($event)">
                 @for (d of datastores(); track d.name) {
                   <option [value]="d.name">{{ d.name }} ({{ d.free_bytes | bytes }} free)</option>
@@ -52,9 +52,9 @@ import {
             </clr-select-container>
           </form>
 
-          <h5>Compatibility</h5>
+          <h5><ng-container i18n="@@ui_b37ddf1f6e0f">Compatibility</ng-container></h5>
           @if (checking()) {
-            <p><clr-spinner clrInline></clr-spinner> Running compatibility checks...</p>
+            <p><clr-spinner clrInline></clr-spinner> <ng-container i18n="@@ui_dfcdb822a0c8">Running compatibility checks...</ng-container></p>
           } @else if (error()) {
             <clr-alert clrAlertType="danger" [clrAlertClosable]="false">
               <clr-alert-item><span class="alert-text">{{ error() }}</span></clr-alert-item>
@@ -91,7 +91,7 @@ import {
             @if (c.blockers.length === 0) {
               @if (c.power_state === 'poweredOn') {
                 @if (c.cpu_compatible) {
-                  <h5>Running virtual machine</h5>
+                  <h5><ng-container i18n="@@ui_7b6166d3a948">Running virtual machine</ng-container></h5>
                   <clr-radio-container>
                     <clr-radio-wrapper>
                       <input type="radio" clrRadio name="mode" value="suspend" [(ngModel)]="runningMode" />
@@ -143,11 +143,11 @@ import {
               }
 
               @if (!c.shared) {
-                <h5>Options</h5>
+                <h5><ng-container i18n="@@ui_d0db8b5e364b">Options</ng-container></h5>
                 <clr-checkbox-container>
                   <clr-checkbox-wrapper>
                     <input type="checkbox" clrCheckbox name="deleteSource" [(ngModel)]="deleteSource" />
-                    <label>Delete the source files after a successful migration</label>
+                    <label><ng-container i18n="@@ui_dcad1a0f827d">Delete the source files after a successful migration</ng-container></label>
                   </clr-checkbox-wrapper>
                   <clr-checkbox-wrapper>
                     <input type="checkbox" clrCheckbox name="reclaimThin" [(ngModel)]="reclaimThin" />
@@ -164,8 +164,8 @@ import {
         }
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" (click)="close()">Cancel</button>
-        <button type="button" class="btn btn-primary" [disabled]="!canMigrate()" (click)="migrate()">Migrate</button>
+        <button type="button" class="btn btn-outline" (click)="close()"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+        <button type="button" class="btn btn-primary" [disabled]="!canMigrate()" (click)="migrate()"><ng-container i18n="@@ui_f988ed29d81b">Migrate</ng-container></button>
       </div>
     </clr-modal>
   `,

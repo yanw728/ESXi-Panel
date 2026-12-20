@@ -9,10 +9,10 @@ import { ApiService, errorMessage } from '../../core';
   selector: 'app-esxcli-console',
   imports: [ClarityModule, FormsModule],
   template: `
-    <p class="fc-muted">Read-only esxcli queries: <code>list</code> and <code>get</code> commands. Use the arrow keys for history.</p>
+    <p class="fc-muted"><ng-container i18n="@@ui_9440ace1529b">Read-only esxcli queries:</ng-container> <code>list</code> and <code>get</code> commands. Use the arrow keys for history.</p>
     <form class="line" (ngSubmit)="run()">
       <input class="clr-input fc-mono" name="cmd" placeholder="esxcli storage filesystem list" spellcheck="false" autocomplete="off" [(ngModel)]="command" (keydown)="history($event)" />
-      <button type="submit" class="btn btn-sm btn-primary" [clrLoading]="busy()" [disabled]="!command.trim()">Run</button>
+      <button type="submit" class="btn btn-sm btn-primary" [clrLoading]="busy()" [disabled]="!command.trim()"><ng-container i18n="@@ui_00d60e31a4e6">Run</ng-container></button>
     </form>
     <pre class="fc-mono">{{ output() }}</pre>
   `,

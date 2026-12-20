@@ -16,19 +16,19 @@ import { ApiService, DatastoreHealth, DiskHealth, errorMessage } from '../../cor
       <p class="fc-muted">SSH is not enabled on this host: disk health (SMART/NVMe) is only reachable over SSH.</p>
     } @else if (health(); as h) {
       @if (h.devices.length === 0) {
-        <p class="fc-muted">No backing devices found for this datastore.</p>
+        <p class="fc-muted"><ng-container i18n="@@ui_b52bd14edb99">No backing devices found for this datastore.</ng-container></p>
       } @else {
         <table class="table">
           <thead>
             <tr>
-              <th class="left col-device">Device</th>
-              <th class="left col-health">Health</th>
-              <th class="right col-num">Realloc</th>
-              <th class="right col-num">Pending</th>
-              <th class="right col-num">Uncorr</th>
-              <th class="right col-num">Media</th>
-              <th class="right col-used">Used</th>
-              <th class="right col-temp">Temp</th>
+              <th class="left col-device"><ng-container i18n="@@ui_6ba0bdeccb42">Device</ng-container></th>
+              <th class="left col-health"><ng-container i18n="@@ui_55898449eb74">Health</ng-container></th>
+              <th class="right col-num"><ng-container i18n="@@ui_4ea205417b5b">Realloc</ng-container></th>
+              <th class="right col-num"><ng-container i18n="@@ui_331551b0de41">Pending</ng-container></th>
+              <th class="right col-num"><ng-container i18n="@@ui_98afb4fe0229">Uncorr</ng-container></th>
+              <th class="right col-num"><ng-container i18n="@@ui_d357175cfe89">Media</ng-container></th>
+              <th class="right col-used"><ng-container i18n="@@ui_ae7d8dfac9ff">Used</ng-container></th>
+              <th class="right col-temp"><ng-container i18n="@@ui_d62f436b9e1b">Temp</ng-container></th>
             </tr>
           </thead>
           <tbody>

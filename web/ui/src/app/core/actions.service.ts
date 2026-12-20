@@ -10,12 +10,12 @@ import { TaskService } from './task.service';
 const JOB_POLL_MS = 3000;
 
 const VM_POWER_TASK: Record<VmPowerAction, string> = {
-  on: 'Power On virtual machine',
-  off: 'Power Off virtual machine',
-  suspend: 'Suspend virtual machine',
-  reset: 'Reset virtual machine',
-  shutdown_guest: 'Initiate guest OS shutdown',
-  reboot_guest: 'Initiate guest OS reboot',
+  on: $localize`:@@ui_ad60ddb0d656:Power On virtual machine`,
+  off: $localize`:@@ui_6d9d9d39a099:Power Off virtual machine`,
+  suspend: $localize`:@@ui_232428df1289:Suspend virtual machine`,
+  reset: $localize`:@@ui_53c8faa8b0eb:Reset virtual machine`,
+  shutdown_guest: $localize`:@@ui_6c71dd1f4d53:Initiate guest OS shutdown`,
+  reboot_guest: $localize`:@@ui_27ad52efb727:Initiate guest OS reboot`,
 };
 
 /**
@@ -33,9 +33,9 @@ export class ActionsService {
   async vmPower(vm: Vm, action: VmPowerAction): Promise<void> {
     if (action === 'off') {
       const ok = await this.dialogs.confirm({
-        title: 'Confirm Power Off',
-        message: `Power off ${vm.name}? The guest operating system is not shut down gracefully and data may be lost.`,
-        okLabel: 'Yes',
+        title: $localize`:@@ui_5b64426fe195:Confirm Power Off`,
+        message: $localize`:@@confirm0:Power off ${vm.name}? The guest operating system is not shut down gracefully and data may be lost.`,
+        okLabel: $localize`:@@ui_85a39ab345d6:Yes`,
         danger: true,
       });
       if (!ok) return;
@@ -137,16 +137,16 @@ export class ActionsService {
   async deleteVm(vm: Vm): Promise<void> {
     if (vm.power_state !== 'poweredOff') {
       await this.dialogs.confirm({
-        title: 'Delete from Disk',
-        message: `${vm.name} must be powered off before it can be deleted.`,
-        okLabel: 'OK',
+        title: $localize`:@@ui_36f5f91a5e91:Delete from Disk`,
+        message: $localize`:@@confirm1:${vm.name} must be powered off before it can be deleted.`,
+        okLabel: $localize`:@@ui_565339bc4d33:OK`,
       });
       return;
     }
     const ok = await this.dialogs.confirm({
-      title: 'Confirm Delete',
-      message: `Delete ${vm.name} and all of its files (${vm.vmx_path || 'datastore'}) from disk? This action is irreversible.`,
-      okLabel: 'Yes',
+      title: $localize`:@@ui_a7f54311a3e6:Confirm Delete`,
+      message: $localize`:@@confirm2:Delete ${vm.name} and all of its files (${vm.vmx_path || 'datastore'}) from disk? This action is irreversible.`,
+      okLabel: $localize`:@@ui_85a39ab345d6:Yes`,
       danger: true,
     });
     if (!ok) return;
@@ -156,22 +156,22 @@ export class ActionsService {
 
   async removeAllSnapshots(vm: Vm): Promise<void> {
     const ok = await this.dialogs.confirm({
-      title: 'Delete All Snapshots',
-      message: `Delete all snapshots of ${vm.name}? The virtual disks are consolidated.`,
-      okLabel: 'Delete All',
+      title: $localize`:@@ui_ea2667b2cd33:Delete All Snapshots`,
+      message: $localize`:@@confirm3:Delete all snapshots of ${vm.name}? The virtual disks are consolidated.`,
+      okLabel: $localize`:@@ui_ef85afa1b92c:Delete All`,
       danger: true,
     });
     if (ok) await this.track('Remove all snapshots', vm.name, () => this.api.removeAllSnapshots(vm.host_id, vm.id));
   }
 
   async hostPower(host: Host, action: HostPowerAction): Promise<void> {
-    const label = action === 'reboot' ? 'Reboot' : 'Shut Down';
+    const label = action === 'reboot' ? $localize`:@@ui_fba023ca78eb:Reboot` : $localize`:@@ui_3e45a33d2260:Shut Down`;
     const reason = await this.dialogs.prompt({
-      title: `${label} Host`,
-      message: `${label} ${host.name}? Running virtual machines are not migrated.`,
-      okLabel: 'OK',
+      title: $localize`:@@hostAction:${label} Host`,
+      message: $localize`:@@confirm4:${label} ${host.name}? Running virtual machines are not migrated.`,
+      okLabel: $localize`:@@ui_565339bc4d33:OK`,
       danger: true,
-      promptLabel: 'Log a reason for this operation',
+      promptLabel: $localize`:@@ui_6aa7b39e8bc0:Log a reason for this operation`,
       promptDefault: 'Hostwarden UI',
     });
     if (reason === null) return;
@@ -181,9 +181,9 @@ export class ActionsService {
   async setMaintenance(host: Host, enabled: boolean): Promise<void> {
     if (enabled) {
       const ok = await this.dialogs.confirm({
-        title: 'Enter Maintenance Mode',
-        message: `Put ${host.name} in maintenance mode? Its virtual machines must already be powered off or migrated: none is stopped for you.`,
-        okLabel: 'OK',
+        title: $localize`:@@ui_b8af608171c9:Enter Maintenance Mode`,
+        message: $localize`:@@confirm5:Put ${host.name} in maintenance mode? Its virtual machines must already be powered off or migrated: none is stopped for you.`,
+        okLabel: $localize`:@@ui_565339bc4d33:OK`,
       });
       if (!ok) return;
     }
@@ -192,9 +192,9 @@ export class ActionsService {
 
   async removeHost(host: Host): Promise<void> {
     const ok = await this.dialogs.confirm({
-      title: 'Remove from Inventory',
-      message: `Remove ${host.name} from Hostwarden? Virtual machines on the ESXi host are not touched.`,
-      okLabel: 'Yes',
+      title: $localize`:@@ui_d927b086662d:Remove from Inventory`,
+      message: $localize`:@@confirm6:Remove ${host.name} from Hostwarden? Virtual machines on the ESXi host are not touched.`,
+      okLabel: $localize`:@@ui_85a39ab345d6:Yes`,
       danger: true,
     });
     if (!ok) return;
@@ -211,7 +211,7 @@ export class ActionsService {
     } catch (e) {
       message = errorMessage(e);
     }
-    await this.dialogs.confirm({ title: `Test Connection - ${host.name}`, message, okLabel: 'Close' });
+    await this.dialogs.confirm({ title: `Test Connection - ${host.name}`, message, okLabel: $localize`:@@ui_7d9eb7acb13e:Close` });
   }
 
   /** Runs op as a task then refreshes the inventory. Returns false when the task failed. */

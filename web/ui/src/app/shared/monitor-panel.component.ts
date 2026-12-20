@@ -18,11 +18,11 @@ const REFRESH_MS = 20000;
     <div class="btn-group btn-sm fc-toolbar">
       <div class="radio btn">
         <input type="radio" name="monitorView" id="mon-perf" [checked]="view() === 'performance'" (change)="view.set('performance')" />
-        <label for="mon-perf">Performance</label>
+        <label for="mon-perf"><ng-container i18n="@@ui_442aded87a55">Performance</ng-container></label>
       </div>
       <div class="radio btn">
         <input type="radio" name="monitorView" id="mon-events" [checked]="view() === 'events'" (change)="view.set('events')" />
-        <label for="mon-events">Events</label>
+        <label for="mon-events"><ng-container i18n="@@ui_8d14f6e72de8">Events</ng-container></label>
       </div>
     </div>
 
@@ -55,11 +55,11 @@ const REFRESH_MS = 20000;
       <table class="table table-compact events">
         <thead>
           <tr>
-            <th class="left">Description</th>
-            <th class="left">Type</th>
-            <th class="left">Date Time</th>
-            <th class="left">Target</th>
-            <th class="left">User</th>
+            <th class="left"><ng-container i18n="@@ui_526e0087cc3f">Description</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_baaddf70fb5d">Type</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_5f86a108dcbf">Date Time</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_978354db0c00">Target</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_b512d97e7cbf">User</ng-container></th>
           </tr>
         </thead>
         <tbody>

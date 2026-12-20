@@ -22,14 +22,14 @@ interface HostRow {
   imports: [ClarityModule, RouterLink, ObjectIconComponent, UptimePipe],
   template: `
     <clr-datagrid class="datagrid-compact">
-      <clr-dg-column [clrDgField]="'name'" [clrDgSortOrder]="1">Name</clr-dg-column>
-      <clr-dg-column [clrDgField]="'state'">State</clr-dg-column>
-      <clr-dg-column [clrDgField]="'status'">Status</clr-dg-column>
-      <clr-dg-column [clrDgSortBy]="'cores'">CPU Cores</clr-dg-column>
-      <clr-dg-column [clrDgSortBy]="'memPct'">Consumed Memory %</clr-dg-column>
-      <clr-dg-column [clrDgSortBy]="'vms'">VMs</clr-dg-column>
-      <clr-dg-column [clrDgSortBy]="'uptime'">Uptime</clr-dg-column>
-      <clr-dg-column [clrDgField]="'version'">Version</clr-dg-column>
+      <clr-dg-column [clrDgField]="'name'" [clrDgSortOrder]="1"><ng-container i18n="@@ui_dcd1d5223f73">Name</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgField]="'state'"><ng-container i18n="@@ui_a3b50c476732">State</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgField]="'status'"><ng-container i18n="@@ui_920e413c7d41">Status</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgSortBy]="'cores'"><ng-container i18n="@@ui_04fdfcab9c8c">CPU Cores</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgSortBy]="'memPct'"><ng-container i18n="@@ui_1c07a1b4c5d4">Consumed Memory %</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgSortBy]="'vms'"><ng-container i18n="@@ui_ad72518f321b">VMs</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgSortBy]="'uptime'"><ng-container i18n="@@ui_d63ab4711473">Uptime</ng-container></clr-dg-column>
+      <clr-dg-column [clrDgField]="'version'"><ng-container i18n="@@ui_dd167905de0d">Version</ng-container></clr-dg-column>
 
       <clr-dg-placeholder>No hosts found. Use Actions &gt; Add Host to register an ESXi host.</clr-dg-placeholder>
 
@@ -81,7 +81,7 @@ export class HostGridComponent {
       return {
         host,
         name: host.name,
-        state: !connected ? 'Not responding' : st?.maintenance_mode ? 'Maintenance Mode' : 'Connected',
+        state: !connected ? $localize`:@@ui_d14f65e63358:Not responding` : st?.maintenance_mode ? 'Maintenance Mode' : 'Connected',
         status: connected ? 'Normal' : 'Alert',
         cores: st?.cpu_cores ?? 0,
         memPct: percent(st?.memory_used_mb ?? 0, st?.memory_total_mb ?? 0),

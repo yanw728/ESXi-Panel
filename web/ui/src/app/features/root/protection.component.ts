@@ -24,11 +24,11 @@ const REFRESH_MS = 15000;
       <table class="table table-compact">
         <thead>
           <tr>
-            <th class="left">Virtual Machine</th>
-            <th class="left">Taken</th>
-            <th class="left">Size</th>
-            <th class="left">Host</th>
-            <th class="left">Datastore</th>
+            <th class="left"><ng-container i18n="@@ui_61ba2f3c8e3b">Virtual Machine</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_c76e6790bc5b">Taken</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_1af851907331">Size</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_4a823118b9ba">Host</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_37394b767d69">Datastore</ng-container></th>
             <th></th>
           </tr>
         </thead>
@@ -41,8 +41,8 @@ const REFRESH_MS = 15000;
               <td class="left"><a [routerLink]="['/host', b.host_id]">{{ inventory.hostName(b.host_id) }}</a></td>
               <td class="left">{{ b.datastore }}</td>
               <td class="right">
-                <button class="btn btn-sm btn-link" (click)="openRestore(b)">Restore...</button>
-                <button class="btn btn-sm btn-link" (click)="removeBackup(b)">Delete</button>
+                <button class="btn btn-sm btn-link" (click)="openRestore(b)"><ng-container i18n="@@ui_077131ebd795">Restore...</ng-container></button>
+                <button class="btn btn-sm btn-link" (click)="removeBackup(b)"><ng-container i18n="@@ui_e2d0a54968ea">Delete</ng-container></button>
               </td>
             </tr>
           } @empty {
@@ -57,12 +57,12 @@ const REFRESH_MS = 15000;
       <table class="table table-compact">
         <thead>
           <tr>
-            <th class="left">Virtual Machine</th>
-            <th class="left">Task</th>
-            <th class="left">Schedule</th>
-            <th class="left">Keep</th>
-            <th class="left">Next Run</th>
-            <th class="left">Last Run</th>
+            <th class="left"><ng-container i18n="@@ui_61ba2f3c8e3b">Virtual Machine</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_4bc74b21357c">Task</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_f4830a1dae29">Schedule</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_183f00f483d3">Keep</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_2e65ffbea246">Next Run</ng-container></th>
+            <th class="left"><ng-container i18n="@@ui_9c05e80faaf8">Last Run</ng-container></th>
             <th></th>
           </tr>
         </thead>
@@ -86,10 +86,10 @@ const REFRESH_MS = 15000;
                 }
               </td>
               <td class="right">
-                <button class="btn btn-sm btn-link" (click)="runNow(s)">Run Now</button>
-                <button class="btn btn-sm btn-link" (click)="dialogs.protectVm.set({ schedule: true, edit: s })">Edit...</button>
+                <button class="btn btn-sm btn-link" (click)="runNow(s)"><ng-container i18n="@@ui_849ccb784cf3">Run Now</ng-container></button>
+                <button class="btn btn-sm btn-link" (click)="dialogs.protectVm.set({ schedule: true, edit: s })"><ng-container i18n="@@ui_dad54c96a5d3">Edit...</ng-container></button>
                 <button class="btn btn-sm btn-link" (click)="toggle(s)">{{ s.enabled ? 'Disable' : 'Enable' }}</button>
-                <button class="btn btn-sm btn-link" (click)="removeSchedule(s)">Delete</button>
+                <button class="btn btn-sm btn-link" (click)="removeSchedule(s)"><ng-container i18n="@@ui_e2d0a54968ea">Delete</ng-container></button>
               </td>
             </tr>
           } @empty {
@@ -103,15 +103,15 @@ const REFRESH_MS = 15000;
 
     @if (restore(); as r) {
       <clr-modal [clrModalOpen]="true" (clrModalOpenChange)="restore.set(null)" [clrModalStaticBackdrop]="true" clrModalSize="md">
-        <h3 class="modal-title">Restore from Backup <span class="fc-muted">| {{ r.backup.vm_name }}</span></h3>
+        <h3 class="modal-title"><ng-container i18n="@@ui_bbeffac3e6f3">Restore from Backup</ng-container> <span class="fc-muted">| {{ r.backup.vm_name }}</span></h3>
         <div class="modal-body">
           <form clrForm clrLayout="horizontal" (ngSubmit)="doRestore()">
             <clr-input-container>
-              <label>New virtual machine name</label>
+              <label><ng-container i18n="@@ui_4d4c3bab7c08">New virtual machine name</ng-container></label>
               <input clrInput name="name" [(ngModel)]="r.name" size="40" maxlength="80" />
             </clr-input-container>
             <clr-select-container>
-              <label>Datastore</label>
+              <label><ng-container i18n="@@ui_37394b767d69">Datastore</ng-container></label>
               <select clrSelect name="datastore" [(ngModel)]="r.datastore">
                 @for (d of inventory.datastoresOf(r.backup.host_id); track d.name) {
                   <option [value]="d.name">{{ d.name }} ({{ d.free_bytes | bytes }} free)</option>
@@ -121,7 +121,7 @@ const REFRESH_MS = 15000;
             <clr-checkbox-container>
               <clr-checkbox-wrapper>
                 <input type="checkbox" clrCheckbox name="powerOn" [(ngModel)]="r.powerOn" />
-                <label>Power on after restoring</label>
+                <label><ng-container i18n="@@ui_707344bedd14">Power on after restoring</ng-container></label>
               </clr-checkbox-wrapper>
             </clr-checkbox-container>
           </form>
@@ -132,8 +132,8 @@ const REFRESH_MS = 15000;
           </p>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" (click)="restore.set(null)">Cancel</button>
-          <button type="button" class="btn btn-primary" [disabled]="!validName(r.name) || !r.datastore" (click)="doRestore()">Restore</button>
+          <button type="button" class="btn btn-outline" (click)="restore.set(null)"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+          <button type="button" class="btn btn-primary" [disabled]="!validName(r.name) || !r.datastore" (click)="doRestore()"><ng-container i18n="@@ui_a76e13b98392">Restore</ng-container></button>
         </div>
       </clr-modal>
     }
@@ -229,9 +229,9 @@ export class ProtectionComponent implements OnDestroy {
 
   protected async removeBackup(b: Backup): Promise<void> {
     const ok = await this.dialogs.confirm({
-      title: 'Delete Backup',
-      message: `Delete the backup of ${b.vm_name} taken on ${new Date(b.created).toLocaleString('en-US')}? This cannot be undone.`,
-      okLabel: 'Delete',
+      title: $localize`:@@ui_030cfc390829:Delete Backup`,
+      message: `Delete the backup of ${b.vm_name} taken on ${new Date(b.created).toLocaleString()}? This cannot be undone.`,
+      okLabel: $localize`:@@ui_e2d0a54968ea:Delete`,
       danger: true,
     });
     if (!ok) return;
@@ -260,7 +260,7 @@ export class ProtectionComponent implements OnDestroy {
   protected async removeSchedule(s: Schedule): Promise<void> {
     if (!s.id) return;
     const id = s.id;
-    const ok = await this.dialogs.confirm({ title: 'Delete Scheduled Task', message: `Delete this scheduled task of ${s.vm_name}? Existing backups and snapshots are kept.`, okLabel: 'Delete', danger: true });
+    const ok = await this.dialogs.confirm({ title: $localize`:@@ui_4f09fb4bac72:Delete Scheduled Task`, message: `Delete this scheduled task of ${s.vm_name}? Existing backups and snapshots are kept.`, okLabel: $localize`:@@ui_e2d0a54968ea:Delete`, danger: true });
     if (!ok) return;
     await this.actions.track('Delete scheduled task', s.vm_name ?? '', () => this.api.deleteSchedule(id));
     await this.load();

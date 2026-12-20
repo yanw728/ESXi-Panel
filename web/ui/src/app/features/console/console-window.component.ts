@@ -61,7 +61,7 @@ function loadGeometry(): Geometry {
           <button type="button" class="win-btn" [title]="maximized() ? 'Restore' : 'Maximize'" (click)="toggleMaximize()">
             <cds-icon [shape]="maximized() ? 'resize-down' : 'resize-up'"></cds-icon>
           </button>
-          <button type="button" class="win-btn" title="Close" (click)="close()"><cds-icon shape="window-close"></cds-icon></button>
+          <button type="button" class="win-btn" i18n-title="@@ui_7d9eb7acb13e" title="Close" (click)="close()"><cds-icon shape="window-close"></cds-icon></button>
         </div>
         <app-console-view #view class="view" [hid]="c.hostId" [vmid]="c.vmId" [compact]="true" />
         @if (!maximized()) {

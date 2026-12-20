@@ -31,11 +31,11 @@ const ISO_CATALOG: IsoEntry[] = [
   imports: [ClarityModule, FormsModule, BytesPipe],
   template: `
     <clr-modal [clrModalOpen]="true" (clrModalOpenChange)="close()" [clrModalStaticBackdrop]="true" clrModalSize="lg">
-      <h3 class="modal-title">Download ISO to Datastore</h3>
+      <h3 class="modal-title"><ng-container i18n="@@ui_2a221da37fb8">Download ISO to Datastore</ng-container></h3>
       <div class="modal-body">
         <form clrForm clrLayout="horizontal">
           <clr-select-container>
-            <label>Datastore</label>
+            <label><ng-container i18n="@@ui_37394b767d69">Datastore</ng-container></label>
             <select clrSelect name="ds" [(ngModel)]="ds">
               @for (d of stores(); track d.name) {
                 <option [value]="d.name">{{ d.name }} ({{ d.free_bytes | bytes }} free)</option>
@@ -43,7 +43,7 @@ const ISO_CATALOG: IsoEntry[] = [
             </select>
           </clr-select-container>
           <clr-input-container>
-            <label>Folder</label>
+            <label><ng-container i18n="@@ui_74ccd4330384">Folder</ng-container></label>
             <input clrInput name="folder" [(ngModel)]="folder" />
           </clr-input-container>
         </form>
@@ -51,10 +51,10 @@ const ISO_CATALOG: IsoEntry[] = [
         <table class="table table-compact">
           <thead>
             <tr>
-              <th class="left">Distribution</th>
-              <th class="left">Version</th>
-              <th class="left">Image</th>
-              <th class="left">Size</th>
+              <th class="left"><ng-container i18n="@@ui_72a23e549d09">Distribution</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_dd167905de0d">Version</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_1aa4cb0bcca7">Image</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_1af851907331">Size</ng-container></th>
               <th></th>
             </tr>
           </thead>
@@ -77,19 +77,19 @@ const ISO_CATALOG: IsoEntry[] = [
 
         <form clrForm clrLayout="horizontal" (ngSubmit)="downloadCustom()">
           <clr-input-container>
-            <label>Custom URL</label>
+            <label><ng-container i18n="@@ui_bc5a014ecf6b">Custom URL</ng-container></label>
             <input clrInput name="url" [(ngModel)]="customUrl" placeholder="https://.../custom.iso" size="50" />
           </clr-input-container>
           <clr-input-container>
-            <label>File name</label>
+            <label><ng-container i18n="@@ui_3efed3de9d4b">File name</ng-container></label>
             <input clrInput name="name" [(ngModel)]="customName" [placeholder]="fileName(customUrl) || 'file.iso'" />
           </clr-input-container>
         </form>
-        <button type="button" class="btn btn-sm" [disabled]="!ds || !customUrl.trim()" (click)="downloadCustom()">Download Custom URL</button>
+        <button type="button" class="btn btn-sm" [disabled]="!ds || !customUrl.trim()" (click)="downloadCustom()"><ng-container i18n="@@ui_3018a2e06d13">Download Custom URL</ng-container></button>
         <p class="fc-muted">Progress is reported in Recent Tasks. This dialog can be closed while downloads run.</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" (click)="close()">Close</button>
+        <button type="button" class="btn btn-primary" (click)="close()"><ng-container i18n="@@ui_7d9eb7acb13e">Close</ng-container></button>
       </div>
     </clr-modal>
   `,

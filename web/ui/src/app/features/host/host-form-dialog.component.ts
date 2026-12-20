@@ -19,26 +19,26 @@ import { ApiService, DialogService, Host, InventoryService, TaskService, errorMe
         }
         <form clrForm clrLayout="horizontal" (ngSubmit)="save()">
           <clr-input-container>
-            <label>Name</label>
+            <label><ng-container i18n="@@ui_dcd1d5223f73">Name</ng-container></label>
             <input clrInput name="name" [(ngModel)]="name" placeholder="esxi-01" />
           </clr-input-container>
           <clr-input-container>
-            <label>Host name or IP address</label>
+            <label><ng-container i18n="@@ui_8974a4587e22">Host name or IP address</ng-container></label>
             <input clrInput name="address" [(ngModel)]="address" placeholder="192.168.1.10" />
           </clr-input-container>
           <clr-input-container>
-            <label>User name</label>
+            <label><ng-container i18n="@@ui_b82e11da3bc1">User name</ng-container></label>
             <input clrInput name="username" [(ngModel)]="username" autocomplete="off" />
           </clr-input-container>
           <clr-password-container>
-            <label>Password</label>
+            <label><ng-container i18n="@@ui_e7cf3ef4f17c">Password</ng-container></label>
             <input clrPassword name="password" [(ngModel)]="password" autocomplete="new-password" />
             @if (host()) {
-              <clr-control-helper>Leave empty to keep the current password</clr-control-helper>
+              <clr-control-helper><ng-container i18n="@@ui_e1e051ddb174">Leave empty to keep the current password</ng-container></clr-control-helper>
             }
           </clr-password-container>
           <clr-input-container>
-            <label>SSH port</label>
+            <label><ng-container i18n="@@ui_9ffa7382ddaf">SSH port</ng-container></label>
             <input clrInput type="number" name="sshPort" [(ngModel)]="sshPort" min="1" max="65535" />
           </clr-input-container>
           @if (!host()) {
@@ -46,15 +46,15 @@ import { ApiService, DialogService, Host, InventoryService, TaskService, errorMe
               <label>SSH</label>
               <clr-checkbox-wrapper>
                 <input type="checkbox" clrCheckbox name="sshEnabled" [(ngModel)]="sshEnabled" />
-                <label>Enabled (required for every change to the host)</label>
+                <label><ng-container i18n="@@ui_669818e3dbb0">Enabled (required for every change to the host)</ng-container></label>
               </clr-checkbox-wrapper>
             </clr-checkbox-container>
           }
         </form>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" (click)="close()">Cancel</button>
-        <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!valid()" (click)="save()">OK</button>
+        <button type="button" class="btn btn-outline" (click)="close()"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+        <button type="button" class="btn btn-primary" [clrLoading]="busy()" [disabled]="!valid()" (click)="save()"><ng-container i18n="@@ui_565339bc4d33">OK</ng-container></button>
       </div>
     </clr-modal>
   `,

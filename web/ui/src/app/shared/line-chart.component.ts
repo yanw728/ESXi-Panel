@@ -28,7 +28,7 @@ interface Tick {
       <span class="unit">{{ unit() }}</span>
     </div>
     @if (values().length < 2) {
-      <div class="empty">No data collected yet</div>
+      <div class="empty"><ng-container i18n="@@ui_64a5a294a668">No data collected yet</ng-container></div>
     } @else {
       <div class="plot" #plot>
         <svg [attr.viewBox]="viewBox()" role="img" [attr.aria-label]="title() + ', last hour'" (mousemove)="hover($event)" (mouseleave)="hoverIndex.set(null)">
@@ -56,12 +56,12 @@ interface Tick {
         }
       </div>
       <details>
-        <summary>Data table</summary>
+        <summary><ng-container i18n="@@ui_22c75109af01">Data table</ng-container></summary>
         <div class="table-scroll">
           <table class="table table-compact">
             <thead>
               <tr>
-                <th class="left">Time</th>
+                <th class="left"><ng-container i18n="@@ui_33b93476cf59">Time</ng-container></th>
                 <th class="left">{{ title() }} ({{ unit() }})</th>
               </tr>
             </thead>
@@ -239,7 +239,7 @@ export class LineChartComponent implements OnDestroy {
   protected readonly yTicks = computed<Tick[]>(() =>
     [0, 0.5, 1].map((f) => {
       const v = this.scaleMax() * f;
-      return { y: this.yOf(v), label: v >= 1000 ? `${(v / 1000).toLocaleString('en-US')}k` : v.toLocaleString('en-US') };
+      return { y: this.yOf(v), label: v >= 1000 ? `${(v / 1000).toLocaleString()}k` : v.toLocaleString() };
     }),
   );
   protected readonly xTicks = computed(() => {

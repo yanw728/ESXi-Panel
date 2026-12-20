@@ -12,13 +12,13 @@ import { AlarmsComponent } from '../../shared/alarms.component';
 import { ProtectionComponent } from './protection.component';
 
 const TABS: ObjectTab[] = [
-  { id: 'summary', label: 'Summary' },
-  { id: 'hosts', label: 'Hosts' },
-  { id: 'vms', label: 'VMs' },
-  { id: 'datastores', label: 'Datastores' },
-  { id: 'networks', label: 'Networks' },
-  { id: 'backups', label: 'Backups' },
-  { id: 'schedules', label: 'Scheduled Tasks' },
+  { id: 'summary', label: $localize`:@@ui_8e76a94ac832:Summary` },
+  { id: 'hosts', label: $localize`:@@ui_bba9af131107:Hosts` },
+  { id: 'vms', label: $localize`:@@ui_ad72518f321b:VMs` },
+  { id: 'datastores', label: $localize`:@@ui_7b180047ed91:Datastores` },
+  { id: 'networks', label: $localize`:@@ui_ab2c47c3c77f:Networks` },
+  { id: 'backups', label: $localize`:@@ui_3334fee2c77f:Backups` },
+  { id: 'schedules', label: $localize`:@@ui_8a9c2a741bc6:Scheduled Tasks` },
 ];
 
 /** The inventory root: totals, capacity and alarms across all registered hosts. */
@@ -27,15 +27,15 @@ const TABS: ObjectTab[] = [
   imports: [ClarityModule, ObjectHeaderComponent, UsageMeterComponent, HostGridComponent, VmGridComponent, DatastoreGridComponent, NetworkGridComponent, ProtectionComponent, AlarmsComponent],
   template: `
     <div class="fc-page">
-      <app-object-header icon="building" title="Hostwarden" [base]="['/root']" [tabs]="tabs">
+      <app-object-header icon="building" i18n-title="@@ui_250ef2db3435" title="Hostwarden" [base]="['/root']" [tabs]="tabs">
         <clr-dropdown>
           <button class="btn btn-link btn-sm fc-actions" clrDropdownTrigger>
-            Actions <cds-icon shape="angle" direction="down" size="12"></cds-icon>
+            <ng-container i18n="@@ui_ff8059dc6752">Actions</ng-container> <cds-icon shape="angle" direction="down" size="12"></cds-icon>
           </button>
           <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left">
-            <h4 class="dropdown-header">Actions - Hostwarden</h4>
-            <button clrDropdownItem (click)="dialogs.hostForm.set({})">Add Host...</button>
-            <button clrDropdownItem [clrDisabled]="stats().hostsConnected === 0" (click)="dialogs.newVm.set({})">New Virtual Machine...</button>
+            <h4 class="dropdown-header"><ng-container i18n="@@ui_fbec5781c64a">Actions - Hostwarden</ng-container></h4>
+            <button clrDropdownItem (click)="dialogs.hostForm.set({})"><ng-container i18n="@@ui_8edadd922dbd">Add Host...</ng-container></button>
+            <button clrDropdownItem [clrDisabled]="stats().hostsConnected === 0" (click)="dialogs.newVm.set({})"><ng-container i18n="@@ui_5dd0dbf357a5">New Virtual Machine...</ng-container></button>
           </clr-dropdown-menu>
         </clr-dropdown>
       </app-object-header>
@@ -69,41 +69,41 @@ const TABS: ObjectTab[] = [
             @if (inventory.loaded() && inventory.hosts().length === 0) {
               <clr-alert clrAlertType="info" [clrAlertClosable]="false">
                 <clr-alert-item>
-                  <span class="alert-text">No ESXi hosts are registered yet.</span>
-                  <div class="alert-actions"><button class="btn alert-action" (click)="dialogs.hostForm.set({})">Add Host</button></div>
+                  <span class="alert-text"><ng-container i18n="@@ui_333c0d38011b">No ESXi hosts are registered yet.</ng-container></span>
+                  <div class="alert-actions"><button class="btn alert-action" (click)="dialogs.hostForm.set({})"><ng-container i18n="@@ui_51916209ddc5">Add Host</ng-container></button></div>
                 </clr-alert-item>
               </clr-alert>
             }
             <div class="fc-cards">
               <div class="card">
-                <div class="card-header">Alarms</div>
+                <div class="card-header"><ng-container i18n="@@ui_f700e2fb4728">Alarms</ng-container></div>
                 <div class="card-block">
                   <app-alarms />
                 </div>
               </div>
               <div class="card">
-                <div class="card-header">Inventory</div>
+                <div class="card-header"><ng-container i18n="@@ui_758f487fe8e9">Inventory</ng-container></div>
                 <div class="card-block">
                   <dl class="fc-props">
-                    <dt>Hosts</dt>
+                    <dt><ng-container i18n="@@ui_bba9af131107">Hosts</ng-container></dt>
                     <dd>{{ stats().hosts }} ({{ stats().hostsConnected }} connected)</dd>
-                    <dt>Virtual Machines</dt>
+                    <dt><ng-container i18n="@@ui_80f20a91e5bd">Virtual Machines</ng-container></dt>
                     <dd>{{ stats().vms }}</dd>
-                    <dt>Powered On</dt>
+                    <dt><ng-container i18n="@@ui_6a06e33acb25">Powered On</ng-container></dt>
                     <dd>{{ stats().vmsOn }}</dd>
-                    <dt>Powered Off</dt>
+                    <dt><ng-container i18n="@@ui_f661bdfdbede">Powered Off</ng-container></dt>
                     <dd>{{ stats().vmsOff }}</dd>
-                    <dt>Suspended</dt>
+                    <dt><ng-container i18n="@@ui_e392a3891c07">Suspended</ng-container></dt>
                     <dd>{{ stats().vmsSuspended }}</dd>
-                    <dt>Datastores</dt>
+                    <dt><ng-container i18n="@@ui_7b180047ed91">Datastores</ng-container></dt>
                     <dd>{{ inventory.allDatastores().length }}</dd>
-                    <dt>Networks</dt>
+                    <dt><ng-container i18n="@@ui_ab2c47c3c77f">Networks</ng-container></dt>
                     <dd>{{ inventory.allNetworks().length }}</dd>
                   </dl>
                 </div>
               </div>
               <div class="card">
-                <div class="card-header">Resource usage</div>
+                <div class="card-header"><ng-container i18n="@@ui_cafb2a6cb8d8">Resource usage</ng-container></div>
                 <div class="card-block">
                   <dl class="fc-props cpu">
                     <dt>CPU</dt>

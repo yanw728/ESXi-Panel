@@ -52,17 +52,17 @@ import { RecentTasksComponent } from './recent-tasks.component';
               <rect x="2" y="9.5" width="14" height="5" rx="1.5" />
               <rect x="2" y="16" width="8" height="5" rx="1.5" />
             </svg>
-            <span class="title">Hostwarden</span>
+            <span class="title"><ng-container i18n="@@ui_250ef2db3435">Hostwarden</ng-container></span>
           </a>
         </div>
         <form class="fc-search" (ngSubmit)="search()">
           <label for="fc-search">
             <cds-icon shape="search" size="16"></cds-icon>
-            <input id="fc-search" type="text" name="q" placeholder="Search virtual machines" [(ngModel)]="query" />
+            <input id="fc-search" type="text" name="q" i18n-placeholder="@@ui_71501ee46379" placeholder="Search virtual machines" [(ngModel)]="query" />
           </label>
         </form>
         <div class="header-actions">
-          <a class="nav-link nav-icon" role="button" tabindex="0" title="Refresh" aria-label="Refresh" (click)="inventory.refresh()" (keydown.enter)="inventory.refresh()">
+          <a class="nav-link nav-icon" role="button" tabindex="0" i18n-title="@@ui_0e9161011702" title="Refresh" i18n-aria-label="@@ui_0e9161011702" aria-label="Refresh" (click)="inventory.refresh()" (keydown.enter)="inventory.refresh()">
             <cds-icon shape="refresh" [class.spin]="inventory.loading()"></cds-icon>
           </a>
           <clr-dropdown>
@@ -70,15 +70,15 @@ import { RecentTasksComponent } from './recent-tasks.component';
               {{ auth.username() }}{{ auth.isAdmin() ? '' : ' (read-only)' }} <cds-icon shape="angle" direction="down" size="12"></cds-icon>
             </button>
             <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
-              <button type="button" clrDropdownItem (click)="dialogs.changePassword.set(true)">Change Password...</button>
+              <button type="button" clrDropdownItem (click)="dialogs.changePassword.set(true)"><ng-container i18n="@@ui_ee8d13ad902e">Change Password...</ng-container></button>
               @if (auth.isAdmin()) {
-                <button type="button" clrDropdownItem routerLink="/admin/users">Users and Roles</button>
-                <button type="button" clrDropdownItem routerLink="/admin/auth">Authentication</button>
+                <button type="button" clrDropdownItem routerLink="/admin/users"><ng-container i18n="@@ui_bbd859c104c3">Users and Roles</ng-container></button>
+                <button type="button" clrDropdownItem routerLink="/admin/auth"><ng-container i18n="@@ui_66880d2d8216">Authentication</ng-container></button>
               }
               <div class="dropdown-divider" role="separator"></div>
-              <button type="button" clrDropdownItem (click)="tasks.clear()">Clear Recent Tasks</button>
+              <button type="button" clrDropdownItem (click)="tasks.clear()"><ng-container i18n="@@ui_0be8e2bed047">Clear Recent Tasks</ng-container></button>
               <div class="dropdown-divider" role="separator"></div>
-              <button type="button" clrDropdownItem (click)="api.logout()">Logout</button>
+              <button type="button" clrDropdownItem (click)="api.logout()"><ng-container i18n="@@ui_d0527e4b3d65">Logout</ng-container></button>
             </clr-dropdown-menu>
           </clr-dropdown>
         </div>
@@ -88,7 +88,7 @@ import { RecentTasksComponent } from './recent-tasks.component';
         <clr-alert clrAlertType="warning" [clrAlertAppLevel]="true" [clrAlertClosable]="false">
           <clr-alert-item>
             <span class="alert-text">You are signed in with the default password. Anyone who can reach this page can sign in too.</span>
-            <div class="alert-actions"><button class="btn alert-action" (click)="dialogs.changePassword.set(true)">Change Password</button></div>
+            <div class="alert-actions"><button class="btn alert-action" (click)="dialogs.changePassword.set(true)"><ng-container i18n="@@ui_a949f4623074">Change Password</ng-container></button></div>
           </clr-alert-item>
         </clr-alert>
       }

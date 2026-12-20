@@ -11,7 +11,7 @@ import { TaskService } from '../core';
   template: `
     <button type="button" class="bar" [attr.aria-expanded]="tasks.panelOpen()" (click)="tasks.panelOpen.set(!tasks.panelOpen())">
       <cds-icon shape="angle" [direction]="tasks.panelOpen() ? 'down' : 'up'" size="14"></cds-icon>
-      <span class="tab">Recent Tasks</span>
+      <span class="tab"><ng-container i18n="@@ui_49a027ddc616">Recent Tasks</ng-container></span>
       @if (running() > 0) {
         <span class="badge badge-info">{{ running() }}</span>
       }
@@ -21,13 +21,13 @@ import { TaskService } from '../core';
         <table class="table table-compact">
           <thead>
             <tr>
-              <th class="left">Task Name</th>
-              <th class="left">Target</th>
-              <th class="left">Status</th>
-              <th class="left">Details</th>
-              <th class="left">Initiator</th>
-              <th class="left">Start Time</th>
-              <th class="left">Completion Time</th>
+              <th class="left"><ng-container i18n="@@ui_3de9b246c3a5">Task Name</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_978354db0c00">Target</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_920e413c7d41">Status</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_45989de49fb7">Details</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_69d86af56cbc">Initiator</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_271189ae389a">Start Time</ng-container></th>
+              <th class="left"><ng-container i18n="@@ui_e8220b2c5724">Completion Time</ng-container></th>
             </tr>
           </thead>
           <tbody>
@@ -55,7 +55,7 @@ import { TaskService } from '../core';
               </tr>
             } @empty {
               <tr>
-                <td colspan="7" class="fc-muted">No recent tasks</td>
+                <td colspan="7" class="fc-muted"><ng-container i18n="@@ui_4b87cce03126">No recent tasks</ng-container></td>
               </tr>
             }
           </tbody>

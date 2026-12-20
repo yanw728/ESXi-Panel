@@ -34,9 +34,9 @@ export function percent(used: number, total: number): number {
 }
 
 export function powerLabel(s: PowerState): string {
-  if (s === 'poweredOn') return 'Powered On';
-  if (s === 'suspended') return 'Suspended';
-  return 'Powered Off';
+  if (s === 'poweredOn') return $localize`:@@ui_6a06e33acb25:Powered On`;
+  if (s === 'suspended') return $localize`:@@ui_e392a3891c07:Suspended`;
+  return $localize`:@@ui_f661bdfdbede:Powered Off`;
 }
 
 @Pipe({ name: 'bytes' })

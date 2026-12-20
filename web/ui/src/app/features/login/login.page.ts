@@ -12,32 +12,32 @@ import { ApiError, ApiService, AuthService, errorMessage } from '../../core';
     <div class="login-wrapper">
       <form class="login" (ngSubmit)="submit()">
         <section class="title">
-          <h3 class="welcome">Welcome to</h3>
-          Hostwarden
-          <h5 class="hint">Use your Hostwarden credentials to sign in</h5>
+          <h3 class="welcome"><ng-container i18n="@@ui_0e6b8e5c5379">Welcome to</ng-container></h3>
+          <ng-container i18n="@@ui_250ef2db3435">Hostwarden</ng-container>
+          <h5 class="hint"><ng-container i18n="@@ui_dd9c2b42cd59">Use your Hostwarden credentials to sign in</ng-container></h5>
         </section>
         <div class="login-group">
           <clr-input-container>
-            <label class="clr-sr-only">Username</label>
-            <input type="text" name="username" clrInput placeholder="Username" autocomplete="username" [(ngModel)]="username" />
+            <label class="clr-sr-only"><ng-container i18n="@@ui_e3b89e9d33f8">Username</ng-container></label>
+            <input type="text" name="username" clrInput i18n-placeholder="@@ui_e3b89e9d33f8" placeholder="Username" autocomplete="username" [(ngModel)]="username" />
           </clr-input-container>
           <clr-password-container>
-            <label class="clr-sr-only">Password</label>
-            <input type="password" name="password" clrPassword placeholder="Password" autocomplete="current-password" [(ngModel)]="password" />
+            <label class="clr-sr-only"><ng-container i18n="@@ui_e7cf3ef4f17c">Password</ng-container></label>
+            <input type="password" name="password" clrPassword i18n-placeholder="@@ui_e7cf3ef4f17c" placeholder="Password" autocomplete="current-password" [(ngModel)]="password" />
           </clr-password-container>
           @if (error()) {
             <div class="error active">{{ error() }}</div>
           }
-          <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ busy() ? 'Signing in...' : 'Login' }}</button>
+          <button type="submit" class="btn btn-primary" [disabled]="busy()">@if (busy()) { <span i18n="@@signing">Signing in...</span> } @else { <span i18n="@@login">Login</span> }</button>
           @if (oidcEnabled()) {
-            <div class="oidc-divider"><span>or</span></div>
+            <div class="oidc-divider"><span><ng-container i18n="@@ui_7175517a370b">or</ng-container></span></div>
             <button type="button" class="btn btn-outline" (click)="oidcLogin()">
               <cds-icon shape="shield-check" size="16"></cds-icon>
-              Sign in with OIDC
+              <ng-container i18n="@@ui_9a535e236305">Sign in with OIDC</ng-container>
             </button>
           }
         </div>
-        <p class="legal">Hostwarden is an independent open-source project, not affiliated with or endorsed by VMware or Broadcom.</p>
+        <p class="legal"><ng-container i18n="@@ui_c015ea4fa2cc">Hostwarden is an independent open-source project, not affiliated with or endorsed by VMware or Broadcom.</ng-container></p>
       </form>
     </div>
   `,
@@ -111,7 +111,7 @@ export class LoginPage implements OnInit {
       await this.api.login(this.username, this.password);
       await this.router.navigate(['/']);
     } catch (e) {
-      this.error.set(e instanceof ApiError && e.status === 401 ? 'Invalid user name or password' : errorMessage(e));
+      this.error.set(e instanceof ApiError && e.status === 401 ? $localize`:@@ui_7493b6de8bef:Invalid user name or password` : errorMessage(e));
     } finally {
       this.busy.set(false);
     }

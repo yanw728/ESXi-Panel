@@ -12,7 +12,7 @@ import { Alarm, ApiService, errorMessage } from '../core';
     <div class="alarms-toolbar">
       <button class="btn btn-sm btn-outline" (click)="refresh()" [disabled]="refreshing()">
         <cds-icon shape="refresh" [class.spin]="refreshing()"></cds-icon>
-        Refresh
+        <ng-container i18n="@@ui_0e9161011702">Refresh</ng-container>
       </button>
     </div>
 
@@ -22,7 +22,7 @@ import { Alarm, ApiService, errorMessage } from '../core';
       </clr-alert>
     } @else if (loaded()) {
       @if (alarms().length === 0) {
-        <p class="fc-muted">No active alarms.</p>
+        <p class="fc-muted"><ng-container i18n="@@ui_e386e48a1329">No active alarms.</ng-container></p>
       } @else {
         <ul class="alarms">
           @for (a of alarms(); track $index) {

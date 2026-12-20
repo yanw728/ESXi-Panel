@@ -24,7 +24,7 @@ import { DialogService } from '../core';
           }
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline" (click)="s.resolve(null)">Cancel</button>
+          <button type="button" class="btn btn-outline" (click)="s.resolve(null)"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
           <button type="button" class="btn" [class.btn-danger]="s.danger" [class.btn-primary]="!s.danger" (click)="s.resolve(text())">
             {{ s.okLabel || 'OK' }}
           </button>

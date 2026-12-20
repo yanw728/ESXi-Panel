@@ -42,19 +42,19 @@ const CONNECT_TIMEOUT_MS = 15000;
       }
       <span class="spacer"></span>
       @if (vm(); as v) {
-        <button type="button" class="btn btn-sm btn-inverse btn-icon" title="Power On" [disabled]="v.power_state === 'poweredOn'" (click)="actions.vmPower(v, 'on')">
+        <button type="button" class="btn btn-sm btn-inverse btn-icon" i18n-title="@@ui_feff8bf79265" title="Power On" [disabled]="v.power_state === 'poweredOn'" (click)="actions.vmPower(v, 'on')">
           <cds-icon shape="play" solid></cds-icon>
           @if (!compact()) {
             Power On
           }
         </button>
-        <button type="button" class="btn btn-sm btn-inverse btn-icon" title="Shut Down Guest OS" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.vmPower(v, 'shutdown_guest')">
+        <button type="button" class="btn btn-sm btn-inverse btn-icon" i18n-title="@@ui_70d27d4f12a1" title="Shut Down Guest OS" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.vmPower(v, 'shutdown_guest')">
           <cds-icon shape="power"></cds-icon>
           @if (!compact()) {
             Shut Down Guest
           }
         </button>
-        <button type="button" class="btn btn-sm btn-inverse btn-icon" title="Power Off" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.vmPower(v, 'off')">
+        <button type="button" class="btn btn-sm btn-inverse btn-icon" i18n-title="@@ui_2c8d5531091c" title="Power Off" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.vmPower(v, 'off')">
           <cds-icon shape="stop" solid></cds-icon>
           @if (!compact()) {
             Power Off
@@ -63,12 +63,12 @@ const CONNECT_TIMEOUT_MS = 15000;
         <span class="sep"></span>
       }
       @if (state() === 'disconnected') {
-        <button type="button" class="btn btn-sm btn-inverse" (click)="connect()">Reconnect</button>
+        <button type="button" class="btn btn-sm btn-inverse" (click)="connect()"><ng-container i18n="@@ui_bf8a9eab9e7e">Reconnect</ng-container></button>
       }
       <button type="button" class="btn btn-sm btn-inverse" title="Send Ctrl+Alt+Delete" [disabled]="state() !== 'connected'" (click)="sendCtrlAltDel()">
         {{ compact() ? 'Ctrl+Alt+Del' : 'Send Ctrl+Alt+Delete' }}
       </button>
-      <button type="button" class="btn btn-sm btn-inverse" (click)="fullScreen()">Full Screen</button>
+      <button type="button" class="btn btn-sm btn-inverse" (click)="fullScreen()"><ng-container i18n="@@ui_f024d23702d2">Full Screen</ng-container></button>
     </header>
     <div #screen class="screen"></div>
   `,

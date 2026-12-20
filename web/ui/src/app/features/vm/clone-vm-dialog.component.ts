@@ -20,11 +20,11 @@ import { ActionsService, BytesPipe, DialogService, InventoryService, TaskService
             <label>{{ template() ? 'Template name' : 'Virtual machine name' }}</label>
             <input clrInput name="name" [(ngModel)]="name" size="40" maxlength="80" />
             @if (nameTaken()) {
-              <clr-control-helper>A virtual machine with this name already exists on the host</clr-control-helper>
+              <clr-control-helper><ng-container i18n="@@ui_f5557e9c04f1">A virtual machine with this name already exists on the host</ng-container></clr-control-helper>
             }
           </clr-input-container>
           <clr-select-container>
-            <label>Datastore</label>
+            <label><ng-container i18n="@@ui_37394b767d69">Datastore</ng-container></label>
             <select clrSelect name="datastore" [(ngModel)]="datastore">
               @for (d of datastores(); track d.name) {
                 <option [value]="d.name">{{ d.name }} ({{ d.free_bytes | bytes }} free)</option>
@@ -35,7 +35,7 @@ import { ActionsService, BytesPipe, DialogService, InventoryService, TaskService
             <clr-checkbox-container>
               <clr-checkbox-wrapper>
                 <input type="checkbox" clrCheckbox name="powerOn" [(ngModel)]="powerOn" />
-                <label>Power on the virtual machine after creation</label>
+                <label><ng-container i18n="@@ui_5f4a359d4454">Power on the virtual machine after creation</ng-container></label>
               </clr-checkbox-wrapper>
             </clr-checkbox-container>
           }
@@ -46,8 +46,8 @@ import { ActionsService, BytesPipe, DialogService, InventoryService, TaskService
         </p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline" (click)="close()">Cancel</button>
-        <button type="button" class="btn btn-primary" [disabled]="!valid()" (click)="clone()">Clone</button>
+        <button type="button" class="btn btn-outline" (click)="close()"><ng-container i18n="@@ui_19766ed6ccb2">Cancel</ng-container></button>
+        <button type="button" class="btn btn-primary" [disabled]="!valid()" (click)="clone()"><ng-container i18n="@@ui_5779f32fab00">Clone</ng-container></button>
       </div>
     </clr-modal>
   `,

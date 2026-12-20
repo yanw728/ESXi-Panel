@@ -20,19 +20,21 @@ import { percent } from '../core';
     :host {
       display: block;
       margin-bottom: 0.7rem;
-      font-size: 0.6rem;
+      font-size: 0.8125rem;
+      line-height: 1.4;
     }
     .head,
     .foot {
       display: flex;
       justify-content: space-between;
+      gap: 0.75rem;
     }
     .meter-name {
       font-weight: 600;
-      font-size: 0.65rem;
+      font-size: 0.8125rem;
     }
     .used {
-      font-size: 0.75rem;
+      font-size: 0.8125rem;
     }
     .foot {
       color: #6c6c6c;

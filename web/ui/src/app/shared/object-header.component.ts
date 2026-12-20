@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
-import { Host, Vm } from '../core';
+import { Host, PowerPipe, Vm } from '../core';
 import { ObjectIconComponent } from './object-icon.component';
 
 export interface ObjectTab {
@@ -9,16 +9,24 @@ export interface ObjectTab {
   label: string;
 }
 
-/** Header of an inventory object: icon, name, quick actions, ACTIONS menu and the tab bar. */
+/** Header of an inventory object: icon, name, actions and the tab bar. */
 @Component({
   selector: 'app-object-header',
-  imports: [RouterLink, RouterLinkActive, ObjectIconComponent],
+  imports: [RouterLink, RouterLinkActive, ObjectIconComponent, PowerPipe],
   template: `
-    <div class="title-row">
-      <app-object-icon [shape]="icon()" size="24" [vm]="vm()" [host]="host()" />
-      <span class="name" [title]="title()">{{ title() }}</span>
-      <span class="divider"></span>
-      <ng-content />
+    <div class="head" [class.split]="splitActions()">
+      <div class="title-row">
+        <app-object-icon [shape]="icon()" size="28" [vm]="vm()" [host]="host()" />
+        <span class="name" [title]="title()">{{ title() }}</span>
+        @if (vm(); as v) {
+          <span class="state" [class.on]="v.power_state === 'poweredOn'" [class.suspended]="v.power_state === 'suspended'">
+            {{ v.power_state | power }}
+          </span>
+        }
+      </div>
+      <div class="actions-row">
+        <ng-content />
+      </div>
     </div>
     <ul class="nav" role="tablist">
       @for (tab of tabs(); track tab.id) {
@@ -33,36 +41,88 @@ export interface ObjectTab {
       display: block;
       flex: 0 0 auto;
       background: #fff;
-      padding: 0.5rem 0.9rem 0;
+      padding: 0.75rem 1rem 0;
+      border-bottom: 1px solid #e4e9ec;
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .head.split {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.45rem;
     }
     .title-row {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
-      min-height: 1.6rem;
+      gap: 0.55rem;
+      min-width: 0;
+      min-height: 2rem;
     }
     .name {
-      font-size: 1rem;
-      font-weight: 400;
-      color: #000;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #1b2a32;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: min(28rem, 100%);
     }
-    .divider {
-      width: 1px;
-      height: 1.2rem;
-      background: #cdd4d9;
-      margin: 0 0.3rem;
+    .state {
+      flex: 0 0 auto;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: #eef2f4;
+      color: #4a5b66;
+      font-size: 0.75rem;
+      line-height: 1.3;
+    }
+    .state.on {
+      background: #e7f4dc;
+      color: #2f6b12;
+    }
+    .state.suspended {
+      background: #fff4d6;
+      color: #8a5a00;
+    }
+    .actions-row {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      min-height: 2rem;
+    }
+    .actions-row:not(:has(*)) {
+      display: none;
+    }
+    .head:not(.split) .actions-row {
+      margin-left: 0.15rem;
     }
     .nav {
-      margin-top: 0.3rem;
-      height: 1.6rem;
+      display: flex;
+      flex-wrap: nowrap;
+      margin: 0.15rem 0 0;
+      height: 2rem;
+      overflow-x: auto;
     }
     .nav .nav-link {
-      font-size: 0.65rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
       text-transform: none;
       letter-spacing: normal;
+      line-height: 2rem;
+      padding: 0 0.7rem;
+      white-space: nowrap;
+    }
+    @media (max-width: 760px) {
+      .nav {
+        flex-wrap: wrap;
+        height: auto;
+        overflow: visible;
+      }
     }
   `,
 })
@@ -73,4 +133,5 @@ export class ObjectHeaderComponent {
   readonly tabs = input.required<ObjectTab[]>();
   readonly vm = input<Vm>();
   readonly host = input<Host>();
+  readonly splitActions = input(false);
 }

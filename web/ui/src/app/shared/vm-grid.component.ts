@@ -41,6 +41,7 @@ interface VmRow {
       <clr-dg-row *clrDgItems="let row of rows(); trackBy: trackRow" [clrDgItem]="row">
         <clr-dg-action-overflow>
           <button class="action-item" [disabled]="row.vm.power_state === 'poweredOn' || !!row.vm.template" (click)="actions.vmPower(row.vm, 'on')"><ng-container i18n="@@ui_feff8bf79265">Power On</ng-container></button>
+          <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.vmPower(row.vm, 'suspend')"><ng-container i18n="@@ui_4948e134182f">Suspend</ng-container></button>
           <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.vmPower(row.vm, 'shutdown_guest')"><ng-container i18n="@@ui_70d27d4f12a1">Shut Down Guest OS</ng-container></button>
           <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.vmPower(row.vm, 'off')"><ng-container i18n="@@ui_2c8d5531091c">Power Off</ng-container></button>
           <button class="action-item" [disabled]="row.vm.power_state !== 'poweredOn'" (click)="actions.openConsole(row.vm)"><ng-container i18n="@@ui_f4063d1b2a07">Open console</ng-container></button>

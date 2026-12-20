@@ -6,6 +6,15 @@ All notable changes to Hostwarden are listed here. Dates are in UTC.
 
 ### Changed
 
+- **Chinese README.** `README.zh-CN.md` now describes this fork, how it
+  relates to upstream Hostwarden, and how to install and use it.
+
+- **Virtual machine toolbar.** Power On, Suspend and Power Off stay
+  visible next to a menu for reset and guest power actions. The console
+  has a separate new-tab button. Snapshot, backup and clone menus use
+  compact labels. Host and storage migrations remain separate, with
+  Delete from Disk highlighted in red at the end of the row.
+
 - **Renamed to Hostwarden.** The project was called FreeCenter. The
   binary, Docker image and environment variables now use the new name.
   Existing installations keep working: `FREECENTER_*` variables are

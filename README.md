@@ -1,5 +1,7 @@
 # Hostwarden
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 **An independent, open-source web console for managing standalone ESXi hosts from one place.**
 
 > Hostwarden is not a VMware or Broadcom product and is not affiliated with, endorsed or supported by them. See [Licensing and compliance](#licensing-and-compliance) and [Trademarks](#trademarks).

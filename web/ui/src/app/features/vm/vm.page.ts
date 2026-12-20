@@ -42,23 +42,7 @@ const TABS: ObjectTab[] = [
   template: `
     @if (vm(); as v) {
       <div class="fc-page">
-        <app-object-header icon="vm" [title]="v.name" [vm]="v" [base]="['/vm', v.host_id, v.id]" [tabs]="tabs">
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_feff8bf79265" title="Power On" [disabled]="v.power_state === 'poweredOn' || !!v.template" (click)="actions.vmPower(v, 'on')">
-            <cds-icon shape="play" solid status="success"></cds-icon>
-          </button>
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_2c8d5531091c" title="Power Off" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.vmPower(v, 'off')">
-            <cds-icon shape="stop" solid status="danger"></cds-icon>
-          </button>
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_f4063d1b2a07" title="Open console" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.openConsole(v)">
-            <cds-icon shape="display"></cds-icon>
-          </button>
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_cddc5824575b" title="Edit Settings" (click)="dialogs.editVm.set(v)">
-            <cds-icon shape="cog"></cds-icon>
-          </button>
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_3a1e58cfe3de" title="Take Snapshot" (click)="dialogs.takeSnapshot.set(v)">
-            <cds-icon shape="camera"></cds-icon>
-          </button>
-          <span class="divider"></span>
+        <app-object-header icon="vm" [title]="v.name" [vm]="v" [base]="['/vm', v.host_id, v.id]" [tabs]="tabs" [splitActions]="true">
           <app-vm-actions [vm]="v" />
         </app-object-header>
 
@@ -219,59 +203,71 @@ const TABS: ObjectTab[] = [
     }
   `,
   styles: `
-    .quick {
-      margin: 0;
-      min-width: 1.2rem;
-      padding: 0 0.2rem;
-    }
-    .divider {
-      width: 1px;
-      height: 1.2rem;
-      background: #cdd4d9;
-      margin: 0 0.3rem;
-    }
     .guest {
       display: flex;
-      gap: 0.8rem;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: start;
     }
     .guest .fc-props {
-      flex: 1;
-      grid-template-columns: 5.5rem 1fr;
+      flex: 1 1 14rem;
+      min-width: min(100%, 14rem);
+      grid-template-columns: 6.75rem minmax(0, 1fr);
     }
     .console-box {
+      display: flex;
       flex: 0 0 auto;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 8.6rem;
     }
     .console-box .btn {
       display: block;
-      margin: 0.2rem 0 0;
+      margin: 0.35rem 0 0;
       padding: 0;
+      font-size: 0.8125rem;
+      line-height: 1.35;
+      text-align: left;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: nowrap;
     }
     .console {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.3rem;
-      width: 6.5rem;
-      height: 5rem;
+      gap: 0.35rem;
+      width: 100%;
+      min-width: 8.6rem;
+      height: 5.4rem;
+      border-radius: 4px;
       background: #1b2a32;
       color: #9fb2bd;
-      font-size: 0.55rem;
-      text-transform: uppercase;
+      font-size: 0.75rem;
+      line-height: 1.3;
     }
     .console.on {
       color: #d7e0e5;
     }
     .cpu {
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.75rem;
     }
     .notes {
       white-space: pre-wrap;
-      font-size: 0.65rem;
+      font-size: 0.8125rem;
+      line-height: 1.45;
     }
     .card-footer .btn {
       margin: 0;
+      font-size: 0.8125rem;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+    @media (max-width: 860px) {
+      .guest .fc-props {
+        flex-basis: 100%;
+      }
     }
   `,
 })

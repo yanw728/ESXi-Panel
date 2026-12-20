@@ -9,7 +9,7 @@ export interface ObjectTab {
   label: string;
 }
 
-/** Header of an inventory object: icon, name, quick actions, ACTIONS menu and the tab bar. */
+/** Header of an inventory object: icon, name, actions and the tab bar. */
 @Component({
   selector: 'app-object-header',
   imports: [RouterLink, RouterLinkActive, ObjectIconComponent],
@@ -38,6 +38,7 @@ export interface ObjectTab {
     .title-row {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.4rem;
       min-height: 1.6rem;
     }
@@ -48,6 +49,7 @@ export interface ObjectTab {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 16rem;
     }
     .divider {
       width: 1px;

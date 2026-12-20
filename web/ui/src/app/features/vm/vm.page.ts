@@ -43,22 +43,6 @@ const TABS: ObjectTab[] = [
     @if (vm(); as v) {
       <div class="fc-page">
         <app-object-header icon="vm" [title]="v.name" [vm]="v" [base]="['/vm', v.host_id, v.id]" [tabs]="tabs">
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_feff8bf79265" title="Power On" [disabled]="v.power_state === 'poweredOn' || !!v.template" (click)="actions.vmPower(v, 'on')">
-            <cds-icon shape="play" solid status="success"></cds-icon>
-          </button>
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_2c8d5531091c" title="Power Off" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.vmPower(v, 'off')">
-            <cds-icon shape="stop" solid status="danger"></cds-icon>
-          </button>
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_f4063d1b2a07" title="Open console" [disabled]="v.power_state !== 'poweredOn'" (click)="actions.openConsole(v)">
-            <cds-icon shape="display"></cds-icon>
-          </button>
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_cddc5824575b" title="Edit Settings" (click)="dialogs.editVm.set(v)">
-            <cds-icon shape="cog"></cds-icon>
-          </button>
-          <button class="btn btn-icon btn-link btn-sm quick" i18n-title="@@ui_3a1e58cfe3de" title="Take Snapshot" (click)="dialogs.takeSnapshot.set(v)">
-            <cds-icon shape="camera"></cds-icon>
-          </button>
-          <span class="divider"></span>
           <app-vm-actions [vm]="v" />
         </app-object-header>
 
@@ -219,17 +203,6 @@ const TABS: ObjectTab[] = [
     }
   `,
   styles: `
-    .quick {
-      margin: 0;
-      min-width: 1.2rem;
-      padding: 0 0.2rem;
-    }
-    .divider {
-      width: 1px;
-      height: 1.2rem;
-      background: #cdd4d9;
-      margin: 0 0.3rem;
-    }
     .guest {
       display: flex;
       gap: 0.8rem;

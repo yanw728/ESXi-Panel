@@ -15,7 +15,10 @@ body {
 }
 
 body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
   font-size: 13px;
+  line-height: 1.45;
+  color: #1b2a32;
 }
 
 clr-header.header.fc-header {
@@ -37,8 +40,8 @@ clr-header.header.fc-header {
   flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
-  padding: 0.6rem 0.9rem 0.9rem;
-  background: #fafafa;
+  padding: 0.75rem 1rem 1rem;
+  background: #f5f7f8;
   // A column, so that a card grid can take all the height the tab has left.
   display: flex;
   flex-direction: column;
@@ -54,11 +57,14 @@ clr-header.header.fc-header {
   flex: 1 1 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 0.6rem;
+  grid-auto-rows: minmax(min-content, 1fr);
+  gap: 0.75rem;
+  align-items: stretch;
 
   &:has(> :nth-child(5)) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    @media (min-width: 1680px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   // A card left alone on the last row of a two-column grid takes the full width.
@@ -67,10 +73,18 @@ clr-header.header.fc-header {
   }
 
   .card {
+    display: flex;
+    flex-direction: column;
     margin-top: 0;
+    border-color: #e1e7ea;
+    box-shadow: none;
   }
 
-  @media (max-width: 760px) {
+  .card-block {
+    flex: 1 1 auto;
+  }
+
+  @media (max-width: 1100px) {
     &,
     &:has(> :nth-child(5)) {
       grid-template-columns: minmax(0, 1fr);
@@ -79,31 +93,35 @@ clr-header.header.fc-header {
 }
 
 .card .card-header {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.5rem 0.6rem;
+  line-height: 1.3;
+  padding: 0.65rem 0.8rem;
+  color: #1b2a32;
 }
 
 .card .card-block {
-  padding: 0.5rem 0.6rem;
+  padding: 0.7rem 0.8rem;
 }
 
 // Key/value property list used in every Summary card.
 .fc-props {
   display: grid;
-  grid-template-columns: minmax(120px, 38%) 1fr;
-  gap: 0.3rem 0.6rem;
+  grid-template-columns: minmax(7.5rem, 34%) minmax(0, 1fr);
+  gap: 0.45rem 0.75rem;
   margin: 0;
-  font-size: 0.65rem;
-  line-height: 0.9rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  align-items: start;
 
   dt {
-    color: #565656;
+    color: #5b6b75;
   }
 
   dd {
     margin: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    color: #1b2a32;
   }
 }
 
@@ -207,8 +225,20 @@ clr-dg-cell a,
   margin-top: 0.6rem;
 }
 
-.fc-actions {
+button.btn.btn-link.btn-sm.fc-actions,
+.btn.fc-actions {
   margin: 0;
+  height: 2rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 2rem;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.dropdown-menu .dropdown-item,
+.dropdown-menu [clrDropdownItem] {
+  font-size: 0.8125rem;
 }
 
 body {

@@ -13,6 +13,8 @@ All notable changes to Hostwarden are listed here. Dates are in UTC.
   the header. The former Actions menu is flattened onto that row:
   console, power, snapshots, clone and backup open their next-level
   menu on click, and migrate, relocate, edit and delete run directly.
+  The title, command bar, tabs and summary cards use a clearer type
+  size and a consistent alignment.
 
 - **Renamed to Hostwarden.** The project was called FreeCenter. The
   binary, Docker image and environment variables now use the new name.

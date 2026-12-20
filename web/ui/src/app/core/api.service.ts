@@ -44,7 +44,7 @@ import {
   VmPowerAction,
 } from './models';
 
-const BASE = '/api/v1';
+const BASE = new URL('api/v1', document.baseURI).pathname;
 
 export class ApiError extends Error {
   constructor(

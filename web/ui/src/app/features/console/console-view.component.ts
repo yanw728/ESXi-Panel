@@ -196,7 +196,7 @@ export class ConsoleViewComponent implements OnDestroy {
     this.reason.set('');
 
     const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
-    const path = `/api/v1/hosts/${encodeURIComponent(this.hid())}/vms/${encodeURIComponent(this.vmid())}/console`;
+    const path = `${new URL('api/v1/', document.baseURI).pathname}hosts/${encodeURIComponent(this.hid())}/vms/${encodeURIComponent(this.vmid())}/console`;
     // Browsers cannot set headers on a WebSocket: the session token goes in the query string.
     const url = `${scheme}://${location.host}${path}?token=${encodeURIComponent(this.auth.token())}`;
 

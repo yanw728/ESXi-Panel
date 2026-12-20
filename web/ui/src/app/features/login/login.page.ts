@@ -101,7 +101,7 @@ export class LoginPage implements OnInit {
   }
 
   protected oidcLogin(): void {
-    window.location.href = '/auth/oidc/login';
+    window.location.href = new URL('auth/oidc/login', document.baseURI).href;
   }
 
   protected async submit(): Promise<void> {
